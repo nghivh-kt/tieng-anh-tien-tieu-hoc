@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bé học Cấu trúc Tiếng Anh</title>
+<title>Bé học mẫu câu tiếng Anh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +97,8 @@
   .step[data-i="0"] .en{font-size:40px}
   .step[data-i="1"] .en{font-size:44px}
   .step[data-i="2"] .en{font-size:48px}
-  .step[data-i="3"] .en{font-size:54px}
+  .step[data-i="3"] .en{font-size:52px}
+  .step[data-i="4"] .en{font-size:54px}
   .ipa{font-size:17px;color:var(--muted);font-weight:500;font-family:"Lucida Sans Unicode","Segoe UI","Noto Sans",system-ui,sans-serif}
   .vi{font-size:19px;font-weight:700;color:#3a3f4a}
   .play{
@@ -203,6 +204,52 @@
   .score{font-size:20px;font-weight:800;margin-top:16px;min-height:28px}
   .big-result{font-size:90px;line-height:1;margin:6px 0}
 
+
+  .toolbar{display:flex;gap:8px;align-items:center;padding:16px 2px 10px;flex-wrap:wrap}
+  .toolbar button{font:inherit;font-weight:800;font-size:16px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+  .toolbar button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .toolbar .game-tab.on{background:var(--red);border-color:var(--red)}
+  #crumb{font-weight:800;color:var(--muted)}
+  .toc{background:var(--paper);border-radius:26px;box-shadow:0 10px 30px rgba(120,80,20,.12);padding:20px 22px 26px}
+  .toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .toc-head h1{margin:0;font-family:"Baloo 2",cursive;font-size:38px;color:var(--blue)}
+  .toc-head p{margin:0;color:var(--muted);font-weight:700}
+  .search{width:100%;margin-top:14px;font:inherit;font-size:17px;padding:12px 16px;border-radius:16px;border:3px solid var(--line);background:#fff;outline:none}
+  .search:focus{border-color:var(--blue)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px}
+  .chip{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--cream);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+  .unit{margin-top:22px;scroll-margin-top:10px}
+  .unit h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-family:"Baloo 2",cursive;font-size:26px;flex-wrap:wrap;color:var(--orange-d)}
+  .unit h2 span{font-size:30px}
+  .unit h2 small{font-family:"Nunito",sans-serif;font-size:14px;color:var(--muted);font-weight:800}
+  .lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .lcard{position:relative;border:3px solid var(--line);background:#fff;border-radius:20px;padding:12px 8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font:inherit;box-shadow:0 4px 0 var(--line)}
+  .lcard:active{transform:translateY(3px);box-shadow:none}
+  .lcard .lnum{background:var(--orange);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+  .lcard .lpic{font-size:42px;line-height:1.25}
+  .lcard .lt{font-family:"Baloo 2",cursive;font-weight:700;font-size:18px;line-height:1.1}
+  .lcard .lv{font-size:13px;color:var(--muted);font-weight:700}
+  .lcard .lst{position:absolute;top:6px;right:8px;font-size:20px}
+  .lcard.done{border-color:#f2b632;background:#fffaf0}
+  .lcard.last{border-color:var(--blue)}
+  .step.long .en{font-size:34px !important}
+  .step.xlong .en{font-size:28px !important}
+  .orig{display:inline-block;font-size:13px;background:#eef6ff;color:var(--blue);border-radius:999px;padding:2px 10px;vertical-align:middle}
+  .abc-show{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--cream);border-radius:24px;padding:16px}
+  .abc-big{font-family:"Baloo 2",cursive;font-size:96px;font-weight:800;color:var(--red);line-height:1}
+  .abc-pic{font-size:80px;line-height:1}
+  .abc-word{font-family:"Baloo 2",cursive;font-size:36px;font-weight:700;display:flex;flex-direction:column}
+  .abc-word small{font-family:"Nunito",sans-serif;font-size:16px;color:var(--muted)}
+  .abc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;margin-top:16px}
+  .abc{border:3px solid var(--line);background:#fff;border-radius:16px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit}
+  .abc b{font-family:"Baloo 2",cursive;font-size:32px;color:var(--blue)} .abc small{font-size:22px}
+  .abc.sel,.abc.speaking{border-color:var(--orange);background:#fff1e4}
+  @media (max-width:640px){
+    .lcards{grid-template-columns:repeat(2,1fr)}
+    .step.long .en{font-size:26px !important} .step.xlong .en{font-size:22px !important}
+    .abc-big{font-size:64px} .abc-pic{font-size:56px}
+  }
+
   @media (max-width:640px){
     .cards{grid-template-columns:repeat(2,1fr)}
     .card .pic{font-size:60px}
@@ -222,7 +269,8 @@
     .step[data-i="0"] .en{font-size:32px}
     .step[data-i="1"] .en{font-size:34px}
     .step[data-i="2"] .en{font-size:36px}
-    .step[data-i="3"] .en{font-size:38px}
+    .step[data-i="3"] .en{font-size:36px}
+    .step[data-i="4"] .en{font-size:36px}
     .boxes{grid-template-columns:1fr}
     .controls{margin-left:0;width:100%}
   }
@@ -231,7 +279,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="logo"><small>CẤU TRÚC</small><b>TIẾNG ANH</b><small>TIỀN TIỂU HỌC</small></div>
+    <div class="logo" id="logoHome" style="cursor:pointer"><small>BÉ HỌC</small><b>MẪU CÂU</b><small>TIẾNG ANH</small></div>
     <div class="controls">
       <label for="speed">Tốc độ</label>
       <select id="speed">
@@ -246,7 +294,7 @@
     </div>
   </header>
 
-  <nav class="lessons" id="tabs" role="tablist"></nav>
+  <nav class="toolbar" id="tabs"><button id="tocTop">☰ Mục lục</button><button id="gameTop" class="game-tab">🎮 Trò chơi</button><span id="crumb"></span></nav>
 
   <main id="page"></main>
 
@@ -272,87 +320,157 @@
 
 <script>
 const LESSONS = [
-  { id:"i-see", day:1, title:["I see","..."], titleSay:"I see", vn:"Tôi thấy...", pic:["👦","🐯"],
+  { id:"i-see", day:2, title:["I see","..."], titleSay:"I see", vn:"Tôi thấy...", pic:["👦","🐯"],
     bubbles:[["Tiger","/ˈtaɪɡə(r)/ con hổ"],["see","/siː/ nhìn"]],
     steps:[
-      {en:"I",ipa:"/aɪ/",vi:"Tôi",k:[0]},
-      {en:"I see",ipa:"/aɪ siː/",vi:"Tôi thấy",k:[1]},
-      {en:"I see a",ipa:"/aɪ siː ə/",vi:"Tôi thấy một",k:[2]},
-      {en:"I see a tiger.",ipa:"/aɪ siː ə ˈtaɪɡər/",vi:"Tôi thấy một con hổ",k:[3]},
+      {en:"I",ipa:"/aɪ/",vi:"Tôi"},
+      {en:"I see",ipa:"/aɪ siː/",vi:"Tôi thấy"},
+      {en:"I see a",ipa:"/aɪ siː ə/",vi:"Tôi thấy một"},
+      {en:"I see a tiger.",ipa:"/aɪ siː ə ˈtaɪɡər/",vi:"Tôi thấy một con hổ"},
     ],
     vocab:[["I","tôi"],["see","nhìn thấy"],["tiger","con hổ"],["a","một"]],
     formula:"S + see + N", note:"S (chủ ngữ) · N (danh từ)" },
-  { id:"a-pet", day:2, title:["A ","pet"], vn:"Một con vật cưng", pic:["👦","🐶"],
+  { id:"a-pet", day:3, title:["A ","pet"], vn:"Một con vật cưng", pic:["👦","🐶"],
     bubbles:[["pet","/pet/ thú cưng"],["have","/hæv/ có"]],
     steps:[
-      {en:"I",ipa:"/aɪ/",vi:"Tôi",k:[0]},
-      {en:"I have",ipa:"/aɪ hæv/",vi:"Tôi có",k:[1]},
-      {en:"I have a",ipa:"/aɪ hæv ə/",vi:"Tôi có một",k:[2]},
-      {en:"I have a pet.",ipa:"/aɪ hæv ə pet/",vi:"Tôi có một con vật cưng",k:[3]},
+      {en:"I",ipa:"/aɪ/",vi:"Tôi"},
+      {en:"I have",ipa:"/aɪ hæv/",vi:"Tôi có"},
+      {en:"I have a",ipa:"/aɪ hæv ə/",vi:"Tôi có một"},
+      {en:"I have a pet.",ipa:"/aɪ hæv ə pet/",vi:"Tôi có một con vật cưng"},
     ],
-    vocab:[["have","có"],["pet","thú cưng"]],
+    vocab:[["I","tôi"],["have","có"],["pet","thú cưng"]],
     formula:"S + have + N", note:"S (chủ ngữ) · N (danh từ)" },
-  { id:"a-boy", day:3, title:["A ","Boy"], vn:"Một cậu bé", pic:["👦"],
+  { id:"a-boy", day:4, title:["A ","Boy"], vn:"Một cậu bé", pic:["👦"],
     bubbles:[["Boy","/bɔɪ/ cậu bé"],["You","/juː/ bạn"]],
     steps:[
-      {en:"You",ipa:"/juː/",vi:"Bạn",k:[0]},
-      {en:"You are",ipa:"/juː ɑːr/",vi:"Bạn là",k:[1]},
-      {en:"You are a",ipa:"/juː ɑːr ə/",vi:"Bạn là một",k:[2]},
-      {en:"You are a boy.",ipa:"/juː ɑːr ə bɔɪ/",vi:"Bạn là một cậu bé",k:[3]},
+      {en:"You",ipa:"/juː/",vi:"Bạn"},
+      {en:"You are",ipa:"/juː ɑːr/",vi:"Bạn là"},
+      {en:"You are a",ipa:"/juː ɑːr ə/",vi:"Bạn là một"},
+      {en:"You are a boy.",ipa:"/juː ɑːr ə bɔɪ/",vi:"Bạn là một cậu bé"},
     ],
     vocab:[["you","bạn"],["are","là"],["boy","cậu bé"]],
     formula:"S + be + ...", note:"be = am / is / are" },
-  { id:"a-girl", day:4, title:["A ","Girl"], vn:"Một cô bé", pic:["👧"],
+  { id:"a-girl", day:5, title:["A ","Girl"], vn:"Một cô bé", pic:["👧"],
     bubbles:[["Girl","/ɡɜːl/ cô gái"],["am","/æm/ là"]],
     steps:[
-      {en:"I",ipa:"/aɪ/",vi:"Tôi",k:[0]},
-      {en:"I am",ipa:"/aɪ æm/",vi:"Tôi là",k:[1]},
-      {en:"I am a",ipa:"/aɪ æm ə/",vi:"Tôi là một",k:[2]},
-      {en:"I am a girl.",ipa:"/aɪ æm ə ɡɜːl/",vi:"Tôi là một cô gái",k:[3]},
+      {en:"I",ipa:"/aɪ/",vi:"Tôi"},
+      {en:"I am",ipa:"/aɪ æm/",vi:"Tôi là"},
+      {en:"I am a",ipa:"/aɪ æm ə/",vi:"Tôi là một"},
+      {en:"I am a girl.",ipa:"/aɪ æm ə ɡɜːl/",vi:"Tôi là một cô gái"},
     ],
     vocab:[["am","là"],["girl","cô gái"]],
     formula:"S + be + ...", note:"be = am / is / are" },
-  { id:"a-dog", day:5, extra:true, title:["A ","Dog"], vn:"Một con chó", pic:["🐕"],
-    bubbles:[["Dog","/dɒɡ/ con chó"],["is","/ɪz/ là"]],
+  { id:"a-ball", day:6, title:["A ","Ball"], vn:"Một quả bóng", pic:["🏐"],
+    bubbles:[["Ball","/bɔːl/ quả bóng"],["It","/ɪt/ nó"]],
     steps:[
-      {en:"It",ipa:"/ɪt/",vi:"Nó",k:[0]},
-      {en:"It is",ipa:"/ɪt ɪz/",vi:"Nó là",k:[1]},
-      {en:"It is a",ipa:"/ɪt ɪz ə/",vi:"Nó là một",k:[2]},
-      {en:"It is a dog.",ipa:"/ɪt ɪz ə dɒɡ/",vi:"Nó là một con chó",k:[3]},
+      {en:"It",ipa:"/ɪt/",vi:"Nó"},
+      {en:"It is",ipa:"/ɪt ɪz/",vi:"Nó là",r:[]},
+      {en:"It is a",ipa:"/ɪt ɪz ə/",vi:"Nó là một",r:[]},
+      {en:"It is a ball.",ipa:"/ɪt ɪz ə bɔːl/",vi:"Nó là một quả bóng"},
     ],
-    vocab:[["it","nó"],["is","là"],["dog","con chó"]],
-    formula:"S + be + ...", note:"be = am / is / are" },
-  { id:"apples", day:6, extra:true, title:["I like ","apples"], vn:"Tôi thích táo", pic:["👧","🍎"],
-    bubbles:[["Apple","/ˈæpl/ quả táo"],["like","/laɪk/ thích"]],
+    vocab:[["it","nó"],["ball","quả bóng"]],
+    formula:"It is + N", note:"N (danh từ)" },
+  { id:"the-lion", day:7, title:["The ","Lion"], vn:"Sư tử", pic:["🦁"],
+    bubbles:[["cute","/kjuːt/ dễ thương"],["Lion","/ˈlaɪən/ sư tử"]],
     steps:[
-      {en:"I",ipa:"/aɪ/",vi:"Tôi",k:[0]},
-      {en:"I like",ipa:"/aɪ laɪk/",vi:"Tôi thích",k:[1]},
-      {en:"I like red",ipa:"/aɪ laɪk red/",vi:"Tôi thích (quả) đỏ",k:[2]},
-      {en:"I like red apples.",ipa:"/aɪ laɪk red ˈæplz/",vi:"Tôi thích những quả táo đỏ",k:[3]},
+      {en:"The",ipa:"/ðə/",vi:"Con"},
+      {en:"The lion",ipa:"/ðə ˈlaɪən/",vi:"Con sư tử"},
+      {en:"The lion is",ipa:"/ðə ˈlaɪən ɪz/",vi:"Con sư tử là",r:[]},
+      {en:"The lion is cute.",ipa:"/ðə ˈlaɪən ɪz kjuːt/",vi:"Con sư tử thật dễ thương"},
     ],
-    vocab:[["like","thích"],["red","màu đỏ"],["apple","quả táo"]],
-    formula:"S + like + N(s)", note:"Ns = danh từ số nhiều" },
-  { id:"my-ball", day:7, extra:true, title:["My ","Ball"], vn:"Quả bóng của tôi", pic:["👦","⚽"],
-    bubbles:[["Ball","/bɔːl/ quả bóng"],["my","/maɪ/ của tôi"]],
+    vocab:[["lion","sư tử"],["cute","dễ thương"]],
+    formula:"S + be + adj", note:"adj (tính từ)" },
+  { id:"jump", day:8, title:["","Jump"], vn:"Nhảy", pic:["🤸","⬆️"],
+    bubbles:[["Jump","/dʒʌmp/ nhảy"],["He","/hiː/ anh ấy"]],
     steps:[
-      {en:"This",ipa:"/ðɪs/",vi:"Đây",k:[0]},
-      {en:"This is",ipa:"/ðɪs ɪz/",vi:"Đây là",k:[1]},
-      {en:"This is my",ipa:"/ðɪs ɪz maɪ/",vi:"Đây là ... của tôi",k:[2]},
-      {en:"This is my ball.",ipa:"/ðɪs ɪz maɪ bɔːl/",vi:"Đây là quả bóng của tôi",k:[3]},
+      {en:"He",ipa:"/hiː/",vi:"Anh ấy"},
+      {en:"He can",ipa:"/hiː kæn/",vi:"Anh ấy có thể"},
+      {en:"He can jump",ipa:"/hiː kæn dʒʌmp/",vi:"Anh ấy có thể nhảy"},
+      {en:"He can jump high.",ipa:"/hiː kæn dʒʌmp haɪ/",vi:"Anh ấy có thể nhảy cao"},
     ],
-    vocab:[["this","đây, cái này"],["my","của tôi"],["ball","quả bóng"]],
-    formula:"This is + my + N", note:"N (danh từ)" },
-  { id:"i-can-run", day:8, extra:true, title:["I can ","run"], vn:"Tôi có thể chạy", pic:["🏃","🐰"],
-    bubbles:[["run","/rʌn/ chạy"],["can","/kæn/ có thể"]],
+    vocab:[["he","anh ấy"],["can","có thể"],["jump","nhảy"],["high","cao"]],
+    formula:"S + can + V", note:"V (động từ nguyên thể)" },
+  { id:"my-bird", day:9, title:["My ","Bird"], vn:"Con chim của tôi", pic:["🐦","🎶"],
+    bubbles:[["sing","/sɪŋ/ hát"],["Bird","/bɜːd/ con chim"]],
     steps:[
-      {en:"I",ipa:"/aɪ/",vi:"Tôi",k:[0]},
-      {en:"I can",ipa:"/aɪ kæn/",vi:"Tôi có thể",k:[1]},
-      {en:"I can run",ipa:"/aɪ kæn rʌn/",vi:"Tôi có thể chạy",k:[2]},
-      {en:"I can run fast.",ipa:"/aɪ kæn rʌn fɑːst/",vi:"Tôi có thể chạy nhanh",k:[3]},
+      {en:"My",ipa:"/maɪ/",vi:"của tôi"},
+      {en:"My bird",ipa:"/maɪ bɜːd/",vi:"Con chim của tôi"},
+      {en:"My bird can",ipa:"/maɪ bɜːd kæn/",vi:"Con chim của tôi có thể",r:[]},
+      {en:"My bird can sing.",ipa:"/maɪ bɜːd kæn sɪŋ/",vi:"Con chim của tôi có thể hát"},
     ],
-    vocab:[["can","có thể"],["run","chạy"],["fast","nhanh"]],
-    formula:"S + can + V", note:"V (động từ)" },
+    vocab:[["my","của tôi"],["bird","con chim"],["sing","hát"]],
+    formula:"S + can + V", note:"V (động từ nguyên thể)" },
+  { id:"this-is-hen", day:10, title:["This is","..."], titleSay:"This is", tab:"This is a hen", vn:"Đây là...", pic:["🐔","🥚"],
+    bubbles:[["Hen","/hen/ gà mái"]],
+    steps:[
+      {en:"This",ipa:"/ðɪs/",vi:"Đây"},
+      {en:"This is",ipa:"/ðɪs ɪz/",vi:"Đây là",r:[]},
+      {en:"This is a",ipa:"/ðɪs ɪz ə/",vi:"Đây là một",r:[]},
+      {en:"This is a hen.",ipa:"/ðɪs ɪz ə hen/",vi:"Đây là một con gà mái"},
+    ],
+    vocab:[["this","đây"],["hen","gà mái"]],
+    formula:"This is + N", note:"N (danh từ)" },
+  { id:"this-is-cat", day:11, title:["This is","..."], titleSay:"This is", tab:"This is your cat", vn:"Đây là...", pic:["🐱"],
+    bubbles:[["Cat","/kæt/ con mèo"],["Fat","/fæt/ béo"]],
+    steps:[
+      {en:"This",ipa:"/ðɪs/",vi:"Đây",r:[]},
+      {en:"This is",ipa:"/ðɪs ɪz/",vi:"Đây là",r:[]},
+      {en:"This is your",ipa:"/ðɪs ɪz jɔː(r)/",vi:"Đây là ... của bạn"},
+      {en:"This is your fat",ipa:"/ðɪs ɪz jɔː(r) fæt/",vi:"Đây là ... béo của bạn"},
+      {en:"This is your fat cat.",ipa:"/ðɪs ɪz jɔː(r) fæt kæt/",vi:"Đây là con mèo béo của bạn"},
+    ],
+    vocab:[["your","của bạn"],["cat","mèo"],["fat","béo, mập"]],
+    formula:"This is + tính từ sở hữu + N", note:"tính từ sở hữu: my, your…" },
+  { id:"that-is", day:12, title:["That is","..."], titleSay:"That is", vn:"Kia là...", pic:["👬"],
+    bubbles:[["Good","/ɡʊd/ tốt"],["Friend","/frend/ bạn"]],
+    steps:[
+      {en:"That",ipa:"/ðæt/",vi:"Đó"},
+      {en:"That is",ipa:"/ðæt ɪz/",vi:"Đó là",r:[]},
+      {en:"That is my",ipa:"/ðæt ɪz maɪ/",vi:"Đó là ... của tôi",r:[]},
+      {en:"That is my good",ipa:"/ðæt ɪz maɪ ɡʊd/",vi:"Đó là ... tốt của tôi"},
+      {en:"That is my good friend.",ipa:"/ðæt ɪz maɪ ɡʊd frend/",vi:"Đó là người bạn tốt của tôi"},
+    ],
+    vocab:[["that","đó, kia"],["friend","bạn"],["good","tốt"]],
+    formula:"That is + tính từ sở hữu + N", note:"tính từ sở hữu: my, your…" },
+  { id:"play", day:13, title:["","Play"], vn:"Chơi", pic:["🏊","💦"],
+    bubbles:[["Water","/ˈwɔːtə(r)/ nước"],["play","/pleɪ/ chơi"]],
+    steps:[
+      {en:"We",ipa:"/wiː/",vi:"Chúng tôi"},
+      {en:"We are",ipa:"/wiː ɑː(r)/",vi:"Chúng tôi",r:[]},
+      {en:"We are playing",ipa:"/wiː ɑː ˈpleɪɪŋ/",vi:"Chúng tôi đang chơi"},
+      {en:"We're playing in the",ipa:"/wɪə ˈpleɪɪŋ ɪn ðə/",vi:"Chúng tôi đang chơi ở trong",r:[]},
+      {en:"We're playing in the water.",ipa:"/wɪə ˈpleɪɪŋ ɪn ðə ˈwɔːtə(r)/",vi:"Chúng tôi đang chơi ở trong nước"},
+    ],
+    vocab:[["we","chúng tôi"],["play","chơi"],["in","trong"],["water","nước"]],
+    formula:"S + be + V-ing + ...", note:"V-ing: động từ thêm -ing" },
+  { id:"football", day:14, title:["Play ","Football"], vn:"Chơi bóng đá", pic:["👦","⚽"],
+    bubbles:[["like","/laɪk/ thích"],["football","/ˈfʊtbɔːl/ bóng đá"]],
+    steps:[
+      {en:"They",ipa:"/ðeɪ/",vi:"Họ"},
+      {en:"They like",ipa:"/ðeɪ laɪk/",vi:"Họ thích"},
+      {en:"They like playing",ipa:"/ðeɪ laɪk ˈpleɪɪŋ/",vi:"Họ thích chơi",r:[]},
+      {en:"They like playing football.",ipa:"/ðeɪ laɪk ˈpleɪɪŋ ˈfʊtbɔːl/",vi:"Họ thích chơi bóng đá"},
+    ],
+    vocab:[["they","họ"],["like","thích"],["football","bóng đá"]],
+    formula:"S + like/likes + V-ing", note:"V-ing: động từ thêm -ing" },
+  { id:"lets", day:15, title:["Let's","..."], titleSay:"Let's", vn:"Hãy cùng...", pic:["👧","🍰"],
+    bubbles:[["share","/ʃeə(r)/ chia sẻ"],["cake","/keɪk/ bánh"]],
+    steps:[
+      {en:"Let's",ipa:"/lets/",vi:"Hãy cùng"},
+      {en:"Let's share",ipa:"/lets ʃeə/",vi:"Hãy cùng chia sẻ"},
+      {en:"Let's share this",ipa:"/lets ʃeə ðɪs/",vi:"Hãy cùng chia sẻ cái này",r:[]},
+      {en:"Let's share this yummy",ipa:"/lets ʃeə ðɪs ˈjʌmi/",vi:"Hãy cùng chia sẻ món ngon này"},
+      {en:"Let's share this yummy cake.",ipa:"/lets ʃeə ðɪs ˈjʌmi keɪk/",vi:"Hãy cùng chia sẻ cái bánh ngon này"},
+    ],
+    vocab:[["let's","cùng"],["share","chia sẻ"],["yummy","món ngon"],["cake","bánh"]],
+    formula:"Let's + V (nguyên thể) + ...", note:"V: động từ" },
+  ...[{"id": "d16", "day": 16, "unit": "see", "orig": true, "title": ["Mochi sees…", ""], "titleSay": "Mochi sees", "tab": "Mochi sees…", "vn": "Mochi nhìn thấy…", "pic": ["🐹👀"], "bubbles": [["frog", "/frɑg/ con ếch"], ["rainbow", "/ˈreɪnˌboʊ/ cầu vồng"]], "steps": [{"en": "What does Mochi see?", "ipa": "/wət dɪz ˈmoʊtʃi si/", "vi": "Mochi nhìn thấy gì?", "r": []}, {"en": "Mochi sees a frog.", "ipa": "/ˈmoʊtʃi siz ə frɑg/", "vi": "Mochi nhìn thấy một con ếch", "r": [3]}, {"en": "Mochi sees a rainbow.", "ipa": "/ˈmoʊtʃi siz ə ˈreɪnˌboʊ/", "vi": "Mochi nhìn thấy một cầu vồng", "r": [3]}, {"en": "Mochi sees a snail.", "ipa": "/ˈmoʊtʃi siz ə sneɪl/", "vi": "Mochi nhìn thấy một con ốc sên", "r": [3]}, {"en": "Mochi sees a kite.", "ipa": "/ˈmoʊtʃi siz ə kaɪt/", "vi": "Mochi nhìn thấy một con diều", "r": [3]}], "vocab": [["frog", "con ếch"], ["rainbow", "cầu vồng"], ["snail", "con ốc sên"], ["kite", "con diều"], ["star", "ngôi sao"], ["sees", "nhìn thấy (một bạn khác)"]], "formula": "S + sees + N", "note": "Nói về một bạn khác (he, she, Mochi…): see thêm -s → sees."}, {"id": "d17", "day": 17, "unit": "see", "orig": true, "title": ["I feel…", ""], "titleSay": "I feel", "tab": "I feel…", "vn": "Tớ cảm thấy…", "pic": ["🥶🥵"], "bubbles": [["hot", "/hɑt/ nóng"], ["cold", "/koʊld/ lạnh"]], "steps": [{"en": "How do you feel?", "ipa": "/haʊ du ju fil/", "vi": "Bạn thấy thế nào?", "r": []}, {"en": "I feel hot.", "ipa": "/aɪ fil hɑt/", "vi": "Tớ thấy nóng", "r": [2]}, {"en": "I feel cold.", "ipa": "/aɪ fil koʊld/", "vi": "Tớ thấy lạnh", "r": [2]}, {"en": "I feel sleepy.", "ipa": "/aɪ fil sˈlipi/", "vi": "Tớ thấy buồn ngủ", "r": [2]}, {"en": "I feel warm.", "ipa": "/aɪ fil wɔrm/", "vi": "Tớ thấy ấm áp", "r": [2]}], "vocab": [["hot", "nóng"], ["cold", "lạnh"], ["sleepy", "buồn ngủ"], ["warm", "ấm áp"], ["wet", "ướt"], ["feel", "cảm thấy"]], "formula": "S + feel/feels + adj", "note": "Nói về người khác: She feels cold. (feel thêm -s)"}, {"id": "d18", "day": 18, "unit": "see", "orig": true, "title": ["Look at the…", ""], "titleSay": "Look at the", "tab": "Look at the…", "vn": "Nhìn … kìa!", "pic": ["🎈"], "bubbles": [["big truck", "/bɪg trək/ chiếc xe tải to"], ["little bee", "/ˈlɪtəl bi/ con ong nhỏ"]], "steps": [{"en": "Look at the big truck!", "ipa": "/lʊk æt ðə bɪg trək/", "vi": "Nhìn chiếc xe tải to kìa!", "r": [3, 4]}, {"en": "Look at the little bee!", "ipa": "/lʊk æt ðə ˈlɪtəl bi/", "vi": "Nhìn con ong nhỏ kìa!", "r": [3, 4]}, {"en": "Look at the tall tree!", "ipa": "/lʊk æt ðə tɔl tri/", "vi": "Nhìn cái cây cao kìa!", "r": [3, 4]}, {"en": "Look at the red balloon!", "ipa": "/lʊk æt ðə rɛd bəˈlun/", "vi": "Nhìn quả bóng bay đỏ kìa!", "r": [3, 4]}, {"en": "Look at the fluffy cloud!", "ipa": "/lʊk æt ðə ˈfləfi klaʊd/", "vi": "Nhìn đám mây bông kìa!", "r": [3, 4]}], "vocab": [["big truck", "chiếc xe tải to"], ["little bee", "con ong nhỏ"], ["tall tree", "cái cây cao"], ["red balloon", "quả bóng bay đỏ"], ["fluffy cloud", "đám mây bông"], ["look at", "nhìn vào"], ["big", "to"], ["little", "nhỏ"], ["tall", "cao"]], "formula": "Look at the + adj + N", "note": "Từ tả (big, little, red…) đứng TRƯỚC tên đồ vật: a big truck = xe tải to."}, {"id": "d19", "day": 19, "unit": "see", "orig": true, "title": ["We must…", ""], "titleSay": "We must", "tab": "We must…", "vn": "Chúng ta phải…", "pic": ["🧼"], "bubbles": [["wash our hands", "/wɑʃ ɑr hænz/ rửa tay"], ["brush our teeth", "/brəʃ ɑr tiθ/ đánh răng"]], "steps": [{"en": "We must wash our hands.", "ipa": "/wi məst wɑʃ ɑr hænz/", "vi": "Chúng ta phải rửa tay", "r": [2, 3, 4]}, {"en": "We must brush our teeth.", "ipa": "/wi məst brəʃ ɑr tiθ/", "vi": "Chúng ta phải đánh răng", "r": [2, 3, 4]}, {"en": "We must wear a helmet.", "ipa": "/wi məst wɛr ə ˈhɛlmət/", "vi": "Chúng ta phải đội mũ bảo hiểm", "r": [2, 3, 4]}, {"en": "We must go to bed early.", "ipa": "/wi məst goʊ tə bɛd ˈərli/", "vi": "Chúng ta phải đi ngủ sớm", "r": [2, 3, 4, 5]}, {"en": "We must be kind.", "ipa": "/wi məst bi kaɪnd/", "vi": "Chúng ta phải tử tế với mọi người", "r": [2, 3]}], "vocab": [["wash our hands", "rửa tay"], ["brush our teeth", "đánh răng"], ["wear a helmet", "đội mũ bảo hiểm"], ["go to bed early", "đi ngủ sớm"], ["be kind", "tử tế với mọi người"], ["must", "phải"]], "formula": "S + must + V", "note": "must + động từ nguyên thể (không thêm -s, -ing)."}, {"id": "d20", "day": 20, "unit": "see", "orig": true, "title": ["How many…?", ""], "titleSay": "How many?", "tab": "How many…?", "vn": "Có bao nhiêu…?", "pic": ["🔢"], "bubbles": [["two cats", "/tu kæts/ hai con mèo"], ["three apples", "/θri ˈæpəlz/ ba quả táo"]], "steps": [{"en": "How many cats do you see? I see two cats.", "ipa": "/haʊ ˈmɛni kæts du ju si aɪ si tu kæts/", "vi": "Bạn thấy bao nhiêu con mèo? Tớ thấy hai con mèo", "r": [8, 9]}, {"en": "How many apples do you see? I see three apples.", "ipa": "/haʊ ˈmɛni ˈæpəlz du ju si aɪ si θri ˈæpəlz/", "vi": "Bạn thấy bao nhiêu? Tớ thấy ba quả táo", "r": [8, 9]}, {"en": "How many ducks do you see? I see four ducks.", "ipa": "/haʊ ˈmɛni dəks du ju si aɪ si fɔr dəks/", "vi": "Bạn thấy bao nhiêu? Tớ thấy bốn con vịt", "r": [8, 9]}, {"en": "How many stars do you see? I see five stars.", "ipa": "/haʊ ˈmɛni stɑrz du ju si aɪ si faɪv stɑrz/", "vi": "Bạn thấy bao nhiêu? Tớ thấy năm ngôi sao", "r": [8, 9]}, {"en": "How many suns do you see? I see one sun.", "ipa": "/haʊ ˈmɛni sənz du ju si aɪ si wən sən/", "vi": "Bạn thấy bao nhiêu? Tớ thấy một ông mặt trời", "r": [8, 9]}], "vocab": [["two cats", "hai con mèo"], ["three apples", "ba quả táo"], ["four ducks", "bốn con vịt"], ["five stars", "năm ngôi sao"], ["one sun", "một ông mặt trời"], ["how many", "bao nhiêu"]], "formula": "How many + Ns + do you see?", "note": "Sau How many là danh từ số nhiều (thêm s): cats, apples."}, {"id": "d21", "day": 21, "unit": "class", "orig": true, "title": ["…, please.", ""], "titleSay": ", please", "tab": "…, please.", "vn": "Xin hãy…", "pic": ["🙋"], "bubbles": [["Clap your hands", "/klæp jɔr hænz/ vỗ tay"], ["Sit down", "/sɪt daʊn/ ngồi xuống"]], "steps": [{"en": "Clap your hands, please.", "ipa": "/klæp jɔr hænz pliz/", "vi": "Xin hãy vỗ tay", "r": [0, 1, 2]}, {"en": "Sit down, please.", "ipa": "/sɪt daʊn pliz/", "vi": "Xin hãy ngồi xuống", "r": [0, 1]}, {"en": "Open your book, please.", "ipa": "/ˈoʊpən jɔr bʊk pliz/", "vi": "Xin hãy mở sách ra", "r": [0, 1, 2]}, {"en": "Close the door, please.", "ipa": "/kloʊz ðə dɔr pliz/", "vi": "Xin hãy đóng cửa lại", "r": [0, 1, 2]}, {"en": "Come here, please.", "ipa": "/kəm hir pliz/", "vi": "Xin hãy lại đây", "r": [0, 1]}], "vocab": [["Clap your hands", "vỗ tay"], ["Sit down", "ngồi xuống"], ["Open your book", "mở sách ra"], ["Close the door", "đóng cửa lại"], ["Come here", "lại đây"], ["please", "xin, làm ơn"], ["ready for", "sẵn sàng cho"]], "formula": "V + …, please.", "note": "Câu nhờ/bảo bắt đầu bằng động từ; thêm please cho lễ phép. Cả lớp sẵn sàng: We are ready for class!"}, {"id": "d22", "day": 22, "unit": "class", "orig": true, "title": ["Good morning!", ""], "titleSay": "Good morning!", "tab": "Good morning!", "vn": "Lời chào trong ngày", "pic": ["🌅"], "bubbles": [["morning", "/ˈmɔrnɪŋ/ sáng"], ["afternoon", "/ˌæftərˈnun/ chiều"]], "steps": [{"en": "Good morning!", "ipa": "/gʊd ˈmɔrnɪŋ/", "vi": "Chào buổi sáng!", "r": [1]}, {"en": "Good afternoon!", "ipa": "/gʊd ˌæftərˈnun/", "vi": "Chào buổi chiều!", "r": [1]}, {"en": "Good evening!", "ipa": "/gʊd ˈivnɪŋ/", "vi": "Chào buổi tối!", "r": [1]}, {"en": "Good night!", "ipa": "/gʊd naɪt/", "vi": "Chúc ngủ ngon!", "r": [1]}, {"en": "What a beautiful day!", "ipa": "/wət ə ˈbjutəfəl deɪ/", "vi": "Thật là một ngày tuyệt đẹp!", "r": [2, 3]}], "vocab": [["morning", "sáng"], ["afternoon", "chiều"], ["evening", "tối"], ["night", "đêm"], ["beautiful day", "ngày tuyệt đẹp"], ["what a … !", "thật là …!"]], "formula": "Good + morning / afternoon / evening / night", "note": "Good night dùng khi chúc ngủ ngon. Khen: What a + tính từ + danh từ!"}, {"id": "d23", "day": 23, "unit": "class", "orig": true, "title": ["It's my…", ""], "titleSay": "It's my", "tab": "It's my…", "vn": "Đây là … của tớ", "pic": ["✏️"], "bubbles": [["pencil", "/ˈpɛnsəl/ bút chì"], ["crayon", "/kreɪɑn/ bút sáp màu"]], "steps": [{"en": "It's my pencil.", "ipa": "/ɪts maɪ ˈpɛnsəl/", "vi": "Đây là bút chì của tớ.", "r": [2]}, {"en": "It's my crayon.", "ipa": "/ɪts maɪ kreɪɑn/", "vi": "Đây là bút sáp màu của tớ.", "r": [2]}, {"en": "It's my backpack.", "ipa": "/ɪts maɪ ˈbækˌpæk/", "vi": "Đây là ba lô của tớ.", "r": [2]}, {"en": "It's my notebook.", "ipa": "/ɪts maɪ ˈnoʊtˌbʊk/", "vi": "Đây là quyển vở của tớ.", "r": [2]}, {"en": "It's my lunch box.", "ipa": "/ɪts maɪ lənʧ bɑks/", "vi": "Đây là hộp cơm của tớ.", "r": [2, 3]}], "vocab": [["pencil", "bút chì"], ["crayon", "bút sáp màu"], ["backpack", "ba lô"], ["notebook", "quyển vở"], ["lunch box", "hộp cơm"], ["my", "của tớ"]], "formula": "It's + my + N", "note": "It's = It is. my = của tớ, your = của bạn."}, {"id": "d24", "day": 24, "unit": "class", "orig": true, "title": ["Let me help!", ""], "titleSay": "Let me help!", "tab": "Let me help!", "vn": "Để tớ…", "pic": ["🧹"], "bubbles": [["fold the clothes", "/foʊld ðə kloʊðz/ gấp quần áo"], ["wipe the table", "/waɪp ðə ˈteɪbəl/ lau bàn"]], "steps": [{"en": "Let me fold the clothes!", "ipa": "/lɛt mi foʊld ðə kloʊðz/", "vi": "Để tớ gấp quần áo!", "r": [2, 3, 4]}, {"en": "Let me wipe the table!", "ipa": "/lɛt mi waɪp ðə ˈteɪbəl/", "vi": "Để tớ lau bàn!", "r": [2, 3, 4]}, {"en": "Let me wash the dishes!", "ipa": "/lɛt mi wɑʃ ðə ˈdɪʃɪz/", "vi": "Để tớ rửa bát!", "r": [2, 3, 4]}, {"en": "Let him sweep the floor!", "ipa": "/lɛt hɪm swip ðə flɔr/", "vi": "Để cậu ấy quét nhà!", "r": [2, 3, 4]}, {"en": "Let her water the plants!", "ipa": "/lɛt hər ˈwɔtər ðə plænts/", "vi": "Để cô ấy tưới cây!", "r": [2, 3, 4]}], "vocab": [["fold the clothes", "gấp quần áo"], ["wipe the table", "lau bàn"], ["wash the dishes", "rửa bát"], ["sweep the floor", "quét nhà"], ["water the plants", "tưới cây"], ["let me", "để tớ"], ["let's", "mình cùng"]], "formula": "Let me / him / her + V", "note": "Let me (để tớ), let him (để cậu ấy), let her (để cô ấy) + động từ. Let's = mình cùng làm."}, {"id": "d25", "day": 25, "unit": "body", "orig": true, "title": ["I have…", ""], "titleSay": "I have", "tab": "I have…", "vn": "Tớ có…", "pic": ["😊"], "bubbles": [["two eyes", "/tu aɪz/ hai con mắt"], ["a round face", "/ə raʊnd feɪs/ khuôn mặt tròn"]], "steps": [{"en": "I have two eyes.", "ipa": "/aɪ hæv tu aɪz/", "vi": "Tớ có hai con mắt", "r": [2, 3]}, {"en": "I have a round face.", "ipa": "/aɪ hæv ə raʊnd feɪs/", "vi": "Tớ có khuôn mặt tròn", "r": [3, 4]}, {"en": "I have ten fingers.", "ipa": "/aɪ hæv tɛn ˈfɪŋgərz/", "vi": "Tớ có mười ngón tay", "r": [2, 3]}, {"en": "I have short hair.", "ipa": "/aɪ hæv ʃɔrt hɛr/", "vi": "Tớ có tóc ngắn", "r": [2, 3]}, {"en": "I have a big smile.", "ipa": "/aɪ hæv ə bɪg smaɪl/", "vi": "Tớ có một nụ cười thật tươi", "r": [3, 4]}], "vocab": [["two eyes", "hai con mắt"], ["a round face", "khuôn mặt tròn"], ["ten fingers", "mười ngón tay"], ["short hair", "tóc ngắn"], ["a big smile", "một nụ cười thật tươi"], ["have/has", "có"]], "formula": "S + have/has + N", "note": "I/you/we/they have; he/she/it has."}, {"id": "d26", "day": 26, "unit": "body", "orig": true, "title": ["It has…", ""], "titleSay": "It has", "tab": "It has…", "vn": "Nó có…", "pic": ["🦒"], "bubbles": [["a long neck", "/ə lɔŋ nɛk/ một cái cổ dài"], ["big ears", "/bɪg ɪrz/ đôi tai to"]], "steps": [{"en": "It has a long neck.", "ipa": "/ɪt həz ə lɔŋ nɛk/", "vi": "Nó có một cái cổ dài", "r": [3, 4]}, {"en": "It has big ears.", "ipa": "/ɪt həz bɪg ɪrz/", "vi": "Nó có đôi tai to", "r": [2, 3]}, {"en": "It has a short tail.", "ipa": "/ɪt həz ə ʃɔrt teɪl/", "vi": "Nó có một cái đuôi ngắn", "r": [3, 4]}, {"en": "It has sharp teeth.", "ipa": "/ɪt həz ʃɑrp tiθ/", "vi": "Nó có hàm răng sắc", "r": [2, 3]}, {"en": "It has eight legs.", "ipa": "/ɪt həz eɪt lɛgz/", "vi": "Nó có tám cái chân", "r": [2, 3]}], "vocab": [["a long neck", "một cái cổ dài"], ["big ears", "đôi tai to"], ["a short tail", "một cái đuôi ngắn"], ["sharp teeth", "hàm răng sắc"], ["eight legs", "tám cái chân"], ["it has", "nó có"]], "formula": "It has + (a) + adj + N", "note": "Một thứ: a long neck. Nhiều thứ thì không có a: big ears."}, {"id": "d27", "day": 27, "unit": "body", "orig": true, "title": ["How are you?", ""], "titleSay": "How are you?", "tab": "How are you?", "vn": "Bạn thế nào?", "pic": ["😄"], "bubbles": [["happy", "/ˈhæpi/ vui"], ["scared", "/skɛrd/ sợ"]], "steps": [{"en": "How are you?", "ipa": "/haʊ ɑr ju/", "vi": "Bạn thế nào?", "r": []}, {"en": "I'm happy.", "ipa": "/aɪm ˈhæpi/", "vi": "Tớ vui", "r": [1]}, {"en": "She's scared.", "ipa": "/ʃiz skɛrd/", "vi": "Cô ấy đang sợ.", "r": [1]}, {"en": "He's tired.", "ipa": "/hiz taɪərd/", "vi": "Cậu ấy mệt.", "r": [1]}, {"en": "I'm excited.", "ipa": "/aɪm ɪkˈsaɪtɪd/", "vi": "Tớ háo hức", "r": [1]}], "vocab": [["happy", "vui"], ["scared", "sợ"], ["tired", "mệt"], ["excited", "háo hức"], ["surprised", "ngạc nhiên"], ["how are you?", "bạn thế nào?"]], "formula": "I'm / She's / He's / They're + adj", "note": "I'm = I am, She's = She is, He's = He is, They're = They are."}, {"id": "d28", "day": 28, "unit": "body", "orig": true, "title": ["I get my…", ""], "titleSay": "I get my", "tab": "I get my…", "vn": "Tớ lấy … của tớ", "pic": ["👟"], "bubbles": [["shoes", "/ʃuz/ giày"], ["jacket", "/ˈʤækɪt/ áo khoác"]], "steps": [{"en": "I get my shoes.", "ipa": "/aɪ gɪt maɪ ʃuz/", "vi": "Tớ lấy giày của tớ.", "r": [3]}, {"en": "I get my jacket.", "ipa": "/aɪ gɪt maɪ ˈʤækɪt/", "vi": "Tớ lấy áo khoác của tớ.", "r": [3]}, {"en": "I get my umbrella.", "ipa": "/aɪ gɪt maɪ ˈəmˌbrɛlə/", "vi": "Tớ lấy cái ô của tớ.", "r": [3]}, {"en": "I get my toothbrush.", "ipa": "/aɪ gɪt maɪ ˈtuθbrəʃ/", "vi": "Tớ lấy bàn chải đánh răng của tớ.", "r": [3]}, {"en": "I get my books.", "ipa": "/aɪ gɪt maɪ bʊks/", "vi": "Tớ lấy sách của tớ.", "r": [3]}], "vocab": [["shoes", "giày"], ["jacket", "áo khoác"], ["umbrella", "cái ô"], ["toothbrush", "bàn chải đánh răng"], ["books", "sách"], ["get", "lấy"]], "formula": "S + get/gets + my + N", "note": "Nói về người khác: He gets his bag. (get thêm -s)"}, {"id": "d29", "day": 29, "unit": "body", "orig": true, "title": ["I put on my…", ""], "titleSay": "I put on my", "tab": "I put on my…", "vn": "Tớ mặc/đội/đeo…", "pic": ["🧦"], "bubbles": [["socks", "/sɑks/ tất"], ["dress", "/drɛs/ váy"]], "steps": [{"en": "I put on my socks.", "ipa": "/aɪ pʊt ɔn maɪ sɑks/", "vi": "Tớ đi tất vào.", "r": [4]}, {"en": "I put on my dress.", "ipa": "/aɪ pʊt ɔn maɪ drɛs/", "vi": "Tớ mặc váy vào.", "r": [4]}, {"en": "I put on my gloves.", "ipa": "/aɪ pʊt ɔn maɪ gləvz/", "vi": "Tớ đeo găng tay vào.", "r": [4]}, {"en": "I put on my cap.", "ipa": "/aɪ pʊt ɔn maɪ kæp/", "vi": "Tớ đội mũ lưỡi trai vào.", "r": [4]}, {"en": "I put on my raincoat.", "ipa": "/aɪ pʊt ɔn maɪ ˈreɪnˌkoʊt/", "vi": "Tớ mặc áo mưa vào.", "r": [4]}], "vocab": [["socks", "tất"], ["dress", "váy"], ["gloves", "găng tay"], ["cap", "mũ lưỡi trai"], ["raincoat", "áo mưa"], ["put on", "mặc, đội, đeo"]], "formula": "S + put on + my + N", "note": "put on = mặc, đội, đeo, đi (tiếng Việt dùng nhiều từ, tiếng Anh chỉ một!)."}, {"id": "d30", "day": 30, "unit": "gift", "orig": true, "title": ["A gift for you", ""], "titleSay": "A gift for you", "tab": "A gift for you", "vn": "Món quà tặng bạn", "pic": ["🎁"], "bubbles": [["card", "/kɑrd/ tấm thiệp"], ["cupcake", "/ˈkəpˌkeɪk/ bánh nướng nhỏ"]], "steps": [{"en": "A card for you.", "ipa": "/ə kɑrd fɔr ju/", "vi": "Tặng bạn một tấm thiệp", "r": [1]}, {"en": "A cupcake for you.", "ipa": "/ə ˈkəpˌkeɪk fɔr ju/", "vi": "Tặng bạn một bánh nướng nhỏ", "r": [1]}, {"en": "A flower for you.", "ipa": "/ə flaʊər fɔr ju/", "vi": "Tặng bạn một bông hoa", "r": [1]}, {"en": "A present for you.", "ipa": "/ə ˈprɛzənt fɔr ju/", "vi": "Tặng bạn một món quà", "r": [1]}, {"en": "Happy birthday, Mochi!", "ipa": "/ˈhæpi ˈbərθˌdeɪ ˈmoʊtʃi/", "vi": "Chúc mừng sinh nhật Mochi!", "r": [1]}], "vocab": [["card", "tấm thiệp"], ["cupcake", "bánh nướng nhỏ"], ["flower", "bông hoa"], ["present", "món quà"], ["birthday", "sinh nhật"], ["for you", "cho bạn, tặng bạn"]], "formula": "A + N + for you.", "note": "for you = cho bạn. Chúc sinh nhật: Happy birthday!"}, {"id": "d31", "day": 31, "unit": "gift", "orig": true, "title": ["The turtle is slow", ""], "titleSay": "The turtle is slow", "tab": "The turtle is slow", "vn": "Con vật thế nào?", "pic": ["🐢🐇"], "bubbles": [["turtle is slow", "/ˈtərtəl ɪz sloʊ/ con rùa"], ["rabbit is fast", "/ˈræbɪt ɪz fæst/ con thỏ"]], "steps": [{"en": "The turtle is slow.", "ipa": "/ðə ˈtərtəl ɪz sloʊ/", "vi": "Con rùa thì chậm.", "r": [1, 2, 3]}, {"en": "The rabbit is fast.", "ipa": "/ðə ˈræbɪt ɪz fæst/", "vi": "Con thỏ thì nhanh.", "r": [1, 2, 3]}, {"en": "The lion is strong.", "ipa": "/ðə laɪən ɪz strɔŋ/", "vi": "Sư tử thì khỏe.", "r": [1, 2, 3]}, {"en": "The bear is big.", "ipa": "/ðə bɛr ɪz bɪg/", "vi": "Con gấu thì to.", "r": [1, 2, 3]}, {"en": "The mouse is tiny.", "ipa": "/ðə maʊs ɪz ˈtaɪni/", "vi": "Con chuột thì bé xíu.", "r": [1, 2, 3]}], "vocab": [["turtle is slow", "con rùa"], ["rabbit is fast", "con thỏ"], ["lion is strong", "sư tử"], ["bear is big", "con gấu"], ["mouse is tiny", "con chuột"], ["slow", "chậm"], ["fast", "nhanh"], ["strong", "khỏe"], ["tiny", "bé xíu"]], "formula": "The + N + is + adj", "note": "Tả một con vật: The + con vật + is + tính từ."}, {"id": "d32", "day": 32, "unit": "gift", "orig": true, "title": ["What do you have?", ""], "titleSay": "What do you have?", "tab": "What do you have?", "vn": "Bạn có gì?", "pic": ["🐥"], "bubbles": [["yellow duck", "/ˈjɛloʊ dək/ con vịt màu vàng"], ["blue kite", "/blu kaɪt/ con diều màu xanh dương"]], "steps": [{"en": "What do you have?", "ipa": "/wət du ju hæv/", "vi": "Bạn có gì?", "r": []}, {"en": "I have a yellow duck.", "ipa": "/aɪ hæv ə ˈjɛloʊ dək/", "vi": "Tớ có một con vịt màu vàng", "r": [3, 4]}, {"en": "I have a blue kite.", "ipa": "/aɪ hæv ə blu kaɪt/", "vi": "Tớ có một con diều màu xanh dương", "r": [3, 4]}, {"en": "I have a pink bike.", "ipa": "/aɪ hæv ə pɪŋk baɪk/", "vi": "Tớ có một chiếc xe đạp màu hồng", "r": [3, 4]}, {"en": "I have a purple crayon.", "ipa": "/aɪ hæv ə ˈpərpəl kreɪɑn/", "vi": "Tớ có một cây bút sáp màu tím", "r": [3, 4]}], "vocab": [["yellow duck", "con vịt màu vàng"], ["blue kite", "con diều màu xanh dương"], ["pink bike", "chiếc xe đạp màu hồng"], ["purple crayon", "cây bút sáp màu tím"], ["orange fish", "con cá màu cam"], ["what do you have?", "bạn có gì?"]], "formula": "I have a/an + màu + N", "note": "Màu đứng trước đồ vật: a yellow duck. Trước a, e, i, o, u dùng an: an orange fish."}, {"id": "d33", "day": 33, "unit": "gift", "orig": true, "title": ["Do you have a pet?", ""], "titleSay": "Do you have a pet?", "tab": "Do you have a pet?", "vn": "Bạn có nuôi…?", "pic": ["🦜"], "bubbles": [["dog", "/dɔg/ con chó"], ["hamster", "/ˈhæmstər/ con chuột hamster"]], "steps": [{"en": "Do you have a dog? Yes, I do.", "ipa": "/du ju hæv ə dɔg jɛs aɪ du/", "vi": "Bạn có con chó không? Có, tớ có.", "r": [4]}, {"en": "Do you have a hamster? Yes, I do. Its name is Mochi!", "ipa": "/du ju hæv ə ˈhæmstər jɛs aɪ du ɪts neɪm ɪz ˈmoʊtʃi/", "vi": "Bạn có con chuột hamster không? Có. Tên nó là Mochi!", "r": [4]}, {"en": "Do you have a parrot? No, I don't.", "ipa": "/du ju hæv ə ˈpɛrət noʊ aɪ doʊnt/", "vi": "Bạn có con vẹt không? Không, tớ không có.", "r": [4]}, {"en": "Do you have a turtle? Yes, I do.", "ipa": "/du ju hæv ə ˈtərtəl jɛs aɪ du/", "vi": "Bạn có con rùa không? Có, tớ có.", "r": [4]}, {"en": "Do you have a goldfish? No, I don't.", "ipa": "/du ju hæv ə ˈgoʊldˌfɪʃ noʊ aɪ doʊnt/", "vi": "Bạn có con cá vàng không? Không, tớ không có.", "r": [4]}], "vocab": [["dog", "con chó"], ["hamster", "con chuột hamster"], ["parrot", "con vẹt"], ["turtle", "con rùa"], ["goldfish", "con cá vàng"], ["Yes, I do.", "Có."], ["No, I don't.", "Không."]], "formula": "Do you have a + N?", "note": "Trả lời: Yes, I do. / No, I don't."}, {"id": "d34", "day": 34, "unit": "gift", "orig": true, "title": ["At the shop", ""], "titleSay": "At the shop", "tab": "At the shop", "vn": "Ở cửa hàng", "pic": ["🛒"], "bubbles": [["red cup", "/rɛd kəp/ cái cốc đỏ"], ["blue spoon", "/blu spun/ cái thìa xanh"]], "steps": [{"en": "Can I have the red cup? Here you are.", "ipa": "/kæn aɪ hæv ðə rɛd kəp hir ju ɑr/", "vi": "Cho tớ cái cốc đỏ được không? Của bạn đây.", "r": [4, 5]}, {"en": "Can I have the blue spoon? Here you are.", "ipa": "/kæn aɪ hæv ðə blu spun hir ju ɑr/", "vi": "Cho tớ cái thìa xanh được không? Của bạn đây.", "r": [4, 5]}, {"en": "Can I have the big pear? Here you are.", "ipa": "/kæn aɪ hæv ðə bɪg pɛr hir ju ɑr/", "vi": "Cho tớ quả lê to được không? Của bạn đây.", "r": [4, 5]}, {"en": "Can I have the toy train? Here you are.", "ipa": "/kæn aɪ hæv ðə tɔɪ treɪn hir ju ɑr/", "vi": "Cho tớ tàu hỏa đồ chơi được không? Của bạn đây.", "r": [4, 5]}, {"en": "Can I have the star sticker? Here you are.", "ipa": "/kæn aɪ hæv ðə stɑr ˈstɪkər hir ju ɑr/", "vi": "Cho tớ nhãn dán ngôi sao được không? Của bạn đây.", "r": [4, 5]}], "vocab": [["red cup", "cái cốc đỏ"], ["blue spoon", "cái thìa xanh"], ["big pear", "quả lê to"], ["toy train", "tàu hỏa đồ chơi"], ["star sticker", "nhãn dán ngôi sao"], ["can I have…?", "cho tớ … được không?"], ["Here you are.", "Của bạn đây."]], "formula": "Can I have the + N? – Here you are.", "note": "Khi đưa đồ cho ai đó: Here you are."}, {"id": "d35", "day": 35, "unit": "gift", "orig": true, "title": ["What colour is it?", ""], "titleSay": "What colour is it?", "tab": "What colour is it?", "vn": "Màu gì?", "pic": ["🎨"], "bubbles": [["banana is yellow", "/bəˈnænə ɪz ˈjɛloʊ/ quả chuối"], ["frog is green", "/frɑg ɪz grin/ con ếch"]], "steps": [{"en": "What colour is the banana? The banana is yellow.", "ipa": "/wət ˈkələr ɪz ðə bəˈnænə ðə bəˈnænə ɪz ˈjɛloʊ/", "vi": "Nó màu gì? Quả chuối màu vàng.", "r": [6, 7, 8]}, {"en": "What colour is the frog? The frog is green.", "ipa": "/wət ˈkələr ɪz ðə frɑg ðə frɑg ɪz grin/", "vi": "Nó màu gì? Con ếch màu xanh lá.", "r": [6, 7, 8]}, {"en": "What colour is the strawberry? The strawberry is red.", "ipa": "/wət ˈkələr ɪz ðə ˈstrɔˌbɛri ðə ˈstrɔˌbɛri ɪz rɛd/", "vi": "Nó màu gì? Quả dâu màu đỏ.", "r": [6, 7, 8]}, {"en": "What colour is the carrot? The carrot is orange.", "ipa": "/wət ˈkələr ɪz ðə ˈkɛrət ðə ˈkɛrət ɪz ˈɔrɪnʤ/", "vi": "Nó màu gì? Củ cà rốt màu cam.", "r": [6, 7, 8]}, {"en": "What colour is the whale? The whale is blue.", "ipa": "/wət ˈkələr ɪz ðə weɪl ðə weɪl ɪz blu/", "vi": "Nó màu gì? Cá voi màu xanh dương.", "r": [6, 7, 8]}], "vocab": [["banana is yellow", "quả chuối"], ["frog is green", "con ếch"], ["strawberry is red", "quả dâu"], ["carrot is orange", "củ cà rốt"], ["whale is blue", "cá voi"], ["colour", "màu sắc"], ["yellow", "vàng"], ["green", "xanh lá"], ["red", "đỏ"], ["orange", "cam"], ["blue", "xanh dương"]], "formula": "What colour is the + N? – The + N + is + màu.", "note": "Hỏi màu: What colour is the…? Trả lời: The … is + màu."}, {"id": "d36", "day": 36, "unit": "where", "orig": true, "title": ["I go by bus", ""], "titleSay": "I go by bus", "tab": "I go by bus", "vn": "Đi bằng gì?", "pic": ["🛵"], "bubbles": [["taxi", "/ˈtæksi/ taxi"], ["bus", "/bəs/ xe buýt"]], "steps": [{"en": "I go to school by taxi.", "ipa": "/aɪ goʊ tə skul baɪ ˈtæksi/", "vi": "Tớ đến trường bằng taxi", "r": [5]}, {"en": "I go to school by bus.", "ipa": "/aɪ goʊ tə skul baɪ bəs/", "vi": "Tớ đến trường bằng xe buýt", "r": [5]}, {"en": "I go to school by car.", "ipa": "/aɪ goʊ tə skul baɪ kɑr/", "vi": "Tớ đến trường bằng ô tô", "r": [5]}, {"en": "I go to school by motorbike.", "ipa": "/aɪ goʊ tə skul baɪ ˈmoʊtərˌbaɪk/", "vi": "Tớ đến trường bằng xe máy", "r": [5]}, {"en": "I go to school on foot.", "ipa": "/aɪ goʊ tə skul ɔn fʊt/", "vi": "Tớ đi bộ đến trường.", "r": [5]}], "vocab": [["taxi", "taxi"], ["bus", "xe buýt"], ["car", "ô tô"], ["motorbike", "xe máy"], ["foot", "đi bộ"], ["by", "bằng (phương tiện)"], ["on foot", "đi bộ"]], "formula": "I go to + nơi + by + xe", "note": "by + phương tiện; đi bộ thì nói on foot."}, {"id": "d37", "day": 37, "unit": "where", "orig": true, "title": ["Where is Mochi?", ""], "titleSay": "Where is Mochi?", "tab": "Where is Mochi?", "vn": "Mochi ở đâu?", "pic": ["📦"], "bubbles": [["in the cup", "/ɪn ðə kəp/ ở trong cái cốc"], ["on the bed", "/ɔn ðə bɛd/ ở trên giường"]], "steps": [{"en": "Where is Mochi?", "ipa": "/wɛr ɪz ˈmoʊtʃi/", "vi": "Mochi ở đâu?", "r": []}, {"en": "Mochi is in the cup.", "ipa": "/ˈmoʊtʃi ɪz ɪn ðə kəp/", "vi": "Mochi ở trong cái cốc", "r": [4]}, {"en": "Mochi is on the bed.", "ipa": "/ˈmoʊtʃi ɪz ɔn ðə bɛd/", "vi": "Mochi ở trên giường", "r": [4]}, {"en": "Mochi is under the chair.", "ipa": "/ˈmoʊtʃi ɪz ˈəndər ðə ʧɛr/", "vi": "Mochi ở dưới ghế", "r": [2, 3, 4]}, {"en": "Mochi is behind the plant.", "ipa": "/ˈmoʊtʃi ɪz bɪˈhaɪnd ðə plænt/", "vi": "Mochi ở sau chậu cây", "r": [2, 3, 4]}], "vocab": [["in the cup", "ở trong cái cốc"], ["on the bed", "ở trên giường"], ["under the chair", "ở dưới ghế"], ["behind the plant", "ở sau chậu cây"], ["next to the lamp", "ở cạnh cái đèn"], ["in", "trong"], ["on", "trên"], ["under", "dưới"], ["behind", "phía sau"], ["next to", "bên cạnh"]], "formula": "S + is + in/on/under… + the + N", "note": "in: trong, on: trên, under: dưới, behind: sau, next to: cạnh."}, {"id": "d38", "day": 38, "unit": "where", "orig": true, "title": ["How is the weather?", ""], "titleSay": "How is the weather?", "tab": "How is the weather?", "vn": "Thời tiết", "pic": ["🌦️"], "bubbles": [["sunny", "/ˈsəni/ nắng"], ["rainy", "/ˈreɪni/ mưa"]], "steps": [{"en": "How is the weather?", "ipa": "/haʊ ɪz ðə ˈwɛðər/", "vi": "Thời tiết thế nào?", "r": []}, {"en": "It's sunny today.", "ipa": "/ɪts ˈsəni təˈdeɪ/", "vi": "Hôm nay trời nắng", "r": [1]}, {"en": "It's rainy today.", "ipa": "/ɪts ˈreɪni təˈdeɪ/", "vi": "Hôm nay trời mưa", "r": [1]}, {"en": "It's cloudy today.", "ipa": "/ɪts ˈklaʊdi təˈdeɪ/", "vi": "Hôm nay trời nhiều mây", "r": [1]}, {"en": "It's windy today.", "ipa": "/ɪts ˈwɪndi təˈdeɪ/", "vi": "Hôm nay trời có gió", "r": [1]}], "vocab": [["sunny", "nắng"], ["rainy", "mưa"], ["cloudy", "nhiều mây"], ["windy", "có gió"], ["snowy", "có tuyết"], ["weather", "thời tiết"], ["today", "hôm nay"]], "formula": "It's + thời tiết (+ in + nơi)", "note": "Thêm nơi chốn: It's rainy in Hanoi."}, {"id": "d39", "day": 39, "unit": "where", "orig": true, "title": ["It's time for…", ""], "titleSay": "It's time for", "tab": "It's time for…", "vn": "Đến giờ … rồi!", "pic": ["⏰"], "bubbles": [["a snack", "/ə snæk/ ăn nhẹ"], ["school", "/skul/ đi học"]], "steps": [{"en": "It's time for a snack!", "ipa": "/ɪts taɪm fɔr ə snæk/", "vi": "Đến giờ ăn nhẹ rồi!", "r": [4]}, {"en": "It's time for school!", "ipa": "/ɪts taɪm fɔr skul/", "vi": "Đến giờ đi học rồi!", "r": [3]}, {"en": "It's time for a bath!", "ipa": "/ɪts taɪm fɔr ə bæθ/", "vi": "Đến giờ đi tắm rồi!", "r": [4]}, {"en": "It's time for a story!", "ipa": "/ɪts taɪm fɔr ə ˈstɔri/", "vi": "Đến giờ nghe kể chuyện rồi!", "r": [4]}, {"en": "It's time for bed!", "ipa": "/ɪts taɪm fɔr bɛd/", "vi": "Đến giờ đi ngủ rồi!", "r": [3]}], "vocab": [["a snack", "ăn nhẹ"], ["school", "đi học"], ["a bath", "đi tắm"], ["a story", "nghe kể chuyện"], ["bed", "đi ngủ"], ["it's time for", "đến giờ … rồi"]], "formula": "It's time for + N", "note": "It's time for + bữa ăn/việc làm."}, {"id": "d40", "day": 40, "unit": "where", "orig": true, "title": ["Tomorrow I will…", ""], "titleSay": "Tomorrow I will", "tab": "Tomorrow I will…", "vn": "Ngày mai tớ sẽ…", "pic": ["🏖️"], "bubbles": [["visit Grandma", "/ˈvɪzɪt ˈɡrænmɑ/ thăm bà"], ["go to the beach", "/goʊ tə ðə biʧ/ đi biển"]], "steps": [{"en": "Tomorrow, I will visit Grandma.", "ipa": "/təˈmɑˌroʊ aɪ wɪl ˈvɪzɪt ˈɡrænmɑ/", "vi": "Ngày mai tớ sẽ thăm bà", "r": [3, 4]}, {"en": "Tomorrow, I will go to the beach.", "ipa": "/təˈmɑˌroʊ aɪ wɪl goʊ tə ðə biʧ/", "vi": "Ngày mai tớ sẽ đi biển", "r": [3, 4, 5, 6]}, {"en": "Tomorrow, I will bake a cake.", "ipa": "/təˈmɑˌroʊ aɪ wɪl beɪk ə keɪk/", "vi": "Ngày mai tớ sẽ làm bánh", "r": [3, 4, 5]}, {"en": "Tomorrow, I will fly a kite.", "ipa": "/təˈmɑˌroʊ aɪ wɪl flaɪ ə kaɪt/", "vi": "Ngày mai tớ sẽ thả diều", "r": [3, 4, 5]}, {"en": "Tomorrow, I will plant a flower.", "ipa": "/təˈmɑˌroʊ aɪ wɪl plænt ə flaʊər/", "vi": "Ngày mai tớ sẽ trồng hoa", "r": [3, 4, 5]}], "vocab": [["visit Grandma", "thăm bà"], ["go to the beach", "đi biển"], ["bake a cake", "làm bánh"], ["fly a kite", "thả diều"], ["plant a flower", "trồng hoa"], ["tomorrow", "ngày mai"], ["will", "sẽ"]], "formula": "S + will + V", "note": "will + động từ nguyên thể = sẽ làm (chuyện ngày mai, sau này)."}, {"id": "d41", "day": 41, "unit": "friend", "orig": true, "title": ["What's this?", ""], "titleSay": "What's this?", "tab": "What's this?", "vn": "Đây là cái gì?", "pic": ["📏"], "bubbles": [["ruler", "/ˈrulər/ cái thước kẻ"], ["paintbrush", "/ˈpeɪntˌbrəʃ/ cây cọ vẽ"]], "steps": [{"en": "What's this? It's a ruler.", "ipa": "/wʌts ðɪs ɪts ə ˈrulər/", "vi": "Đây là cái gì? Đó là một cái thước kẻ", "r": [4]}, {"en": "What's this? It's a paintbrush.", "ipa": "/wʌts ðɪs ɪts ə ˈpeɪntˌbrəʃ/", "vi": "Đây là cái gì? Đó là một cây cọ vẽ", "r": [4]}, {"en": "What's that? It's a globe.", "ipa": "/wʌts ðət ɪts ə gloʊb/", "vi": "Kia là cái gì? Đó là một quả địa cầu", "r": [4]}, {"en": "What's that? It's a clock.", "ipa": "/wʌts ðət ɪts ə klɑk/", "vi": "Kia là cái gì? Đó là một cái đồng hồ", "r": [4]}, {"en": "What's this? It's an apple.", "ipa": "/wʌts ðɪs ɪts æn ˈæpəl/", "vi": "Đây là cái gì? Đó là một quả táo.", "r": [4]}], "vocab": [["ruler", "cái thước kẻ"], ["paintbrush", "cây cọ vẽ"], ["globe", "quả địa cầu"], ["clock", "cái đồng hồ"], ["apple", "quả táo"], ["this", "cái này (gần)"], ["that", "cái kia (xa)"]], "formula": "What's this/that? – It's a/an + N", "note": "this: cái ở gần; that: cái ở xa. Trước a, e, i, o, u dùng an."}, {"id": "d42", "day": 42, "unit": "friend", "orig": true, "title": ["Can I use it?", ""], "titleSay": "Can I use it?", "tab": "Can I use it?", "vn": "Cho tớ dùng nhé?", "pic": ["🖍️"], "bubbles": [["crayons", "/kreɪɑnz/ bút sáp màu"], ["scissors", "/ˈsɪzərz/ cái kéo"]], "steps": [{"en": "Can I use your crayons, please? Sure. Here you are.", "ipa": "/kæn aɪ juz jɔr kreɪɑnz pliz ʃʊr hir ju ɑr/", "vi": "Cho tớ dùng bút sáp màu của bạn được không? Được chứ. Của bạn đây.", "r": [4]}, {"en": "Can I use your scissors, please? Sure. Here you are.", "ipa": "/kæn aɪ juz jɔr ˈsɪzərz pliz ʃʊr hir ju ɑr/", "vi": "Cho tớ dùng cái kéo của bạn được không? Được chứ. Của bạn đây.", "r": [4]}, {"en": "Can I use your phone, please? Sure. Here you are.", "ipa": "/kæn aɪ juz jɔr foʊn pliz ʃʊr hir ju ɑr/", "vi": "Cho tớ dùng điện thoại của bạn được không? Được chứ. Của bạn đây.", "r": [4]}, {"en": "Can I use your paints, please? Sure. Here you are.", "ipa": "/kæn aɪ juz jɔr peɪnts pliz ʃʊr hir ju ɑr/", "vi": "Cho tớ dùng màu vẽ của bạn được không? Được chứ. Của bạn đây.", "r": [4]}, {"en": "Can I use your ball, please? Sure. Here you are.", "ipa": "/kæn aɪ juz jɔr bɔl pliz ʃʊr hir ju ɑr/", "vi": "Cho tớ dùng quả bóng của bạn được không? Được chứ. Của bạn đây.", "r": [4]}], "vocab": [["crayons", "bút sáp màu"], ["scissors", "cái kéo"], ["phone", "điện thoại"], ["paints", "màu vẽ"], ["ball", "quả bóng"], ["use", "dùng"], ["Sure.", "Được chứ."]], "formula": "Can I use your + N, please?", "note": "Trả lời: Sure. Here you are. hoặc Sorry, I'm using it."}, {"id": "d43", "day": 43, "unit": "friend", "orig": true, "title": ["What grade are you in?", ""], "titleSay": "What grade are you in?", "tab": "What grade are you in?", "vn": "Bạn học lớp mấy?", "pic": ["🏅"], "bubbles": [["kindergarten", "/ˈkɪndərˌgɑrtən/ mẫu giáo"], ["grade 1", "/greɪd wən/ lớp 1"]], "steps": [{"en": "What grade are you in?", "ipa": "/wət greɪd ɑr ju ɪn/", "vi": "Bạn học lớp mấy?", "r": []}, {"en": "I'm in kindergarten.", "ipa": "/aɪm ɪn ˈkɪndərˌgɑrtən/", "vi": "Tớ học mẫu giáo", "r": [2]}, {"en": "I'm in grade 1.", "ipa": "/aɪm ɪn greɪd wən/", "vi": "Tớ học lớp 1", "r": [2, 3]}, {"en": "I'm in grade 2.", "ipa": "/aɪm ɪn greɪd tu/", "vi": "Tớ học lớp 2", "r": [2, 3]}, {"en": "I'm in grade 3.", "ipa": "/aɪm ɪn greɪd θri/", "vi": "Tớ học lớp 3", "r": [2, 3]}], "vocab": [["kindergarten", "mẫu giáo"], ["grade 1", "lớp 1"], ["grade 2", "lớp 2"], ["grade 3", "lớp 3"], ["grade 4", "lớp 4"], ["grade", "lớp (khối lớp)"]], "formula": "What grade are you in? – I'm in grade + số", "note": "Hỏi về bạn khác: What grade is he in? – He's in grade 2."}, {"id": "d44", "day": 44, "unit": "friend", "orig": true, "title": ["Hello! I'm…", ""], "titleSay": "Hello! I'm", "tab": "Hello! I'm…", "vn": "Làm quen bạn mới", "pic": ["👋"], "bubbles": [["Mochi", "/ˈmoʊtʃi/ Mochi"], ["Lan", "/lɑn/ Lan"]], "steps": [{"en": "Hello! I'm Mochi. Nice to meet you!", "ipa": "/hɛˈloʊ aɪm ˈmoʊtʃi nis tə mit ju/", "vi": "Xin chào! Tớ là Mochi Rất vui được gặp bạn!", "r": [2]}, {"en": "Hello! I'm Lan. Nice to meet you!", "ipa": "/hɛˈloʊ aɪm lɑn nis tə mit ju/", "vi": "Xin chào! Tớ là Lan Rất vui được gặp bạn!", "r": [2]}, {"en": "Hello! I'm Nam. Nice to meet you!", "ipa": "/hɛˈloʊ aɪm nɑm nis tə mit ju/", "vi": "Xin chào! Tớ là Nam Rất vui được gặp bạn!", "r": [2]}, {"en": "Hello! I'm Ben. Nice to meet you!", "ipa": "/hɛˈloʊ aɪm bɛn nis tə mit ju/", "vi": "Xin chào! Tớ là Ben Rất vui được gặp bạn!", "r": [2]}, {"en": "Hello! I'm Teddy. Nice to meet you!", "ipa": "/hɛˈloʊ aɪm ˈtɛdi nis tə mit ju/", "vi": "Xin chào! Tớ là Teddy Rất vui được gặp bạn!", "r": [2]}], "vocab": [["Mochi", "Mochi"], ["Lan", "Lan"], ["Nam", "Nam"], ["Ben", "Ben"], ["Teddy", "Teddy"], ["Nice to meet you!", "Rất vui được gặp bạn!"], ["Can we be friends?", "Mình làm bạn nhé?"]], "formula": "Hello! I'm + tên.", "note": "Hỏi: Are you Nam? – Yes, I am. / No, I'm not. Rủ làm bạn: Can we be friends?"}, {"id": "d45", "day": 45, "unit": "friend", "orig": true, "title": ["Put it away!", ""], "titleSay": "Put it away!", "tab": "Put it away!", "vn": "Cất đi nào!", "pic": ["🧺"], "bubbles": [["toys", "/tɔɪz/ đồ chơi"], ["books", "/bʊks/ sách"]], "steps": [{"en": "Put your toys away.", "ipa": "/pʊt jɔr tɔɪz əˈweɪ/", "vi": "Cất đồ chơi của con đi.", "r": [2]}, {"en": "Put your books away.", "ipa": "/pʊt jɔr bʊks əˈweɪ/", "vi": "Cất sách của con đi.", "r": [2]}, {"en": "Put your blocks away.", "ipa": "/pʊt jɔr blɑks əˈweɪ/", "vi": "Cất đồ xếp hình của con đi.", "r": [2]}, {"en": "Put your shoes away.", "ipa": "/pʊt jɔr ʃuz əˈweɪ/", "vi": "Cất giày của con đi.", "r": [2]}, {"en": "Put your puzzle away.", "ipa": "/pʊt jɔr ˈpəzəl əˈweɪ/", "vi": "Cất tranh ghép của con đi.", "r": [2]}], "vocab": [["toys", "đồ chơi"], ["books", "sách"], ["blocks", "đồ xếp hình"], ["shoes", "giày"], ["puzzle", "tranh ghép"], ["put … away", "cất đi"]], "formula": "Put + your + N + away.", "note": "Put + đồ vật + away = cất đi. All clean! = Gọn gàng rồi!"}, {"id": "d46", "day": 46, "unit": "time", "orig": true, "title": ["Numbers 1 – 5", ""], "titleSay": "Numbers 1 – 5", "tab": "Numbers 1 – 5", "vn": "Số từ 1 đến 5", "pic": ["🔢"], "bubbles": [["one", "/wən/ một"], ["two", "/tu/ hai"]], "steps": [{"en": "What number do you see?", "ipa": "/wət ˈnəmbər du ju si/", "vi": "Bạn thấy số mấy?", "r": []}, {"en": "I see number one.", "ipa": "/aɪ si ˈnəmbər wən/", "vi": "Tớ thấy số một", "r": [3]}, {"en": "I see number two.", "ipa": "/aɪ si ˈnəmbər tu/", "vi": "Tớ thấy số hai", "r": [3]}, {"en": "I see number three.", "ipa": "/aɪ si ˈnəmbər θri/", "vi": "Tớ thấy số ba", "r": [3]}, {"en": "I see number four.", "ipa": "/aɪ si ˈnəmbər fɔr/", "vi": "Tớ thấy số bốn", "r": [3]}], "vocab": [["one", "một"], ["two", "hai"], ["three", "ba"], ["four", "bốn"], ["five", "năm"], ["number", "số"]], "formula": "What number do you see? – I see number + số", "note": "one, two, three, four, five."}, {"id": "d47", "day": 47, "unit": "time", "orig": true, "title": ["Numbers 6 – 10", ""], "titleSay": "Numbers 6 – 10", "tab": "Numbers 6 – 10", "vn": "Số từ 6 đến 10", "pic": ["🔟"], "bubbles": [["six fish", "/sɪks fɪʃ/ sáu con cá"], ["seven ducks", "/ˈsɛvən dəks/ bảy con vịt"]], "steps": [{"en": "How many?", "ipa": "/haʊ ˈmɛni/", "vi": "Bao nhiêu?", "r": []}, {"en": "I see six fish.", "ipa": "/aɪ si sɪks fɪʃ/", "vi": "Tớ thấy sáu con cá", "r": [2, 3]}, {"en": "I see seven ducks.", "ipa": "/aɪ si ˈsɛvən dəks/", "vi": "Tớ thấy bảy con vịt", "r": [2, 3]}, {"en": "I see eight cars.", "ipa": "/aɪ si eɪt kɑz/", "vi": "Tớ thấy tám chiếc ô tô", "r": [2, 3]}, {"en": "I see nine eggs.", "ipa": "/aɪ si naɪn ɛgz/", "vi": "Tớ thấy chín quả trứng", "r": [2, 3]}], "vocab": [["six fish", "sáu con cá"], ["seven ducks", "bảy con vịt"], ["eight cars", "tám chiếc ô tô"], ["nine eggs", "chín quả trứng"], ["ten stars", "mười ngôi sao"], ["six", "sáu"], ["seven", "bảy"], ["eight", "tám"], ["nine", "chín"], ["ten", "mười"]], "formula": "I see + số + Ns", "note": "Từ 2 trở lên thêm s: one duck → seven ducks (fish giữ nguyên)."}, {"id": "d48", "day": 48, "unit": "time", "orig": true, "title": ["What time is it?", ""], "titleSay": "What time is it?", "tab": "What time is it?", "vn": "Mấy giờ rồi?", "pic": ["🕖"], "bubbles": [["seven", "/ˈsɛvən/ bảy"], ["nine", "/naɪn/ chín"]], "steps": [{"en": "What time is it?", "ipa": "/wət taɪm ɪz ɪt/", "vi": "Mấy giờ rồi?", "r": []}, {"en": "It's seven o'clock.", "ipa": "/ɪts ˈsɛvən əˈklɑk/", "vi": "Bây giờ là bảy giờ.", "r": [1]}, {"en": "It's nine o'clock.", "ipa": "/ɪts naɪn əˈklɑk/", "vi": "Bây giờ là chín giờ.", "r": [1]}, {"en": "It's twelve o'clock.", "ipa": "/ɪts twɛlv əˈklɑk/", "vi": "Bây giờ là mười hai giờ.", "r": [1]}, {"en": "It's three o'clock.", "ipa": "/ɪts θri əˈklɑk/", "vi": "Bây giờ là ba giờ.", "r": [1]}], "vocab": [["seven", "bảy"], ["nine", "chín"], ["twelve", "mười hai"], ["three", "ba"], ["eight", "tám"], ["o'clock", "giờ (đúng)"], ["in the morning", "buổi sáng"], ["in the evening", "buổi tối"]], "formula": "What time is it? – It's + số + o'clock.", "note": "Thêm in the morning (sáng), in the evening (tối), at night (đêm)."}, {"id": "d49", "day": 49, "unit": "time", "orig": true, "title": ["My week", ""], "titleSay": "My week", "tab": "My week", "vn": "Tuần của tớ", "pic": ["📅"], "bubbles": [["PE on Monday", "/ˌpiˈi ɔn ˈmənˌdeɪ/ thể dục vào thứ Hai"], ["English on Tuesday", "/ˈɪŋlɪʃ ɔn ˈtuzˌdeɪ/ tiếng Anh vào thứ Ba"]], "steps": [{"en": "I have PE on Monday.", "ipa": "/aɪ hæv ˌpiˈi ɔn ˈmənˌdeɪ/", "vi": "Tớ học thể dục vào thứ Hai", "r": [2, 3, 4]}, {"en": "I have English on Tuesday.", "ipa": "/aɪ hæv ˈɪŋlɪʃ ɔn ˈtuzˌdeɪ/", "vi": "Tớ học tiếng Anh vào thứ Ba", "r": [2, 3, 4]}, {"en": "I have swimming on Wednesday.", "ipa": "/aɪ hæv sˈwɪmɪŋ ɔn ˈwɛnzˌdeɪ/", "vi": "Tớ học bơi vào thứ Tư", "r": [2, 3, 4]}, {"en": "I have art on Thursday.", "ipa": "/aɪ hæv ɑrt ɔn ˈθərzˌdeɪ/", "vi": "Tớ học vẽ vào thứ Năm", "r": [2, 3, 4]}, {"en": "I have music on Friday.", "ipa": "/aɪ hæv mˈjuzɪk ɔn ˈfraɪˌdeɪ/", "vi": "Tớ học âm nhạc vào thứ Sáu", "r": [2, 3, 4]}], "vocab": [["PE on Monday", "thể dục vào thứ Hai"], ["English on Tuesday", "tiếng Anh vào thứ Ba"], ["swimming on Wednesday", "bơi vào thứ Tư"], ["art on Thursday", "vẽ vào thứ Năm"], ["music on Friday", "âm nhạc vào thứ Sáu"], ["Monday", "thứ Hai"], ["Tuesday", "thứ Ba"], ["Wednesday", "thứ Tư"], ["Thursday", "thứ Năm"], ["Friday", "thứ Sáu"]], "formula": "I have + môn học + on + thứ", "note": "Thứ trong tuần luôn viết hoa: Monday … Sunday."}, {"id": "d50", "day": 50, "unit": "me", "orig": true, "title": ["Mochi is wearing…", ""], "titleSay": "Mochi is wearing", "tab": "Mochi is wearing…", "vn": "Mochi đang mặc…", "pic": ["🧣"], "bubbles": [["a scarf", "/ə skɑrf/ khăn"], ["boots", "/buts/ ủng"]], "steps": [{"en": "Mochi is wearing a scarf.", "ipa": "/ˈmoʊtʃi ɪz ˈwɛrɪŋ ə skɑrf/", "vi": "Mochi đang quàng khăn.", "r": [4]}, {"en": "Mochi is wearing boots.", "ipa": "/ˈmoʊtʃi ɪz ˈwɛrɪŋ buts/", "vi": "Mochi đang đi ủng.", "r": [3]}, {"en": "Mochi is wearing a jacket.", "ipa": "/ˈmoʊtʃi ɪz ˈwɛrɪŋ ə ˈʤækɪt/", "vi": "Mochi đang mặc áo khoác.", "r": [4]}, {"en": "Mochi is wearing gloves.", "ipa": "/ˈmoʊtʃi ɪz ˈwɛrɪŋ gləvz/", "vi": "Mochi đang đeo găng tay.", "r": [3]}, {"en": "Mochi is wearing sunglasses.", "ipa": "/ˈmoʊtʃi ɪz ˈwɛrɪŋ ˈsənˌglæsɪz/", "vi": "Mochi đang đeo kính râm.", "r": [3]}], "vocab": [["a scarf", "khăn"], ["boots", "ủng"], ["a jacket", "áo khoác"], ["gloves", "găng tay"], ["sunglasses", "kính râm"], ["wearing", "đang mặc/đeo"]], "formula": "S + is wearing + N", "note": "be + wearing = đang mặc (việc đang diễn ra). I am wearing / He is wearing."}, {"id": "d51", "day": 51, "unit": "me", "orig": true, "title": ["Where are you from?", ""], "titleSay": "Where are you from?", "tab": "Where are you from?", "vn": "Bạn đến từ đâu?", "pic": ["🌏"], "bubbles": [["Vietnam", "/viˌɛtˈnɑm/ Việt Nam"], ["Japan", "/ʤəˈpæn/ Nhật Bản"]], "steps": [{"en": "Where are you from?", "ipa": "/wɛr ɑr ju frəm/", "vi": "Bạn đến từ đâu?", "r": []}, {"en": "I'm from Vietnam.", "ipa": "/aɪm frəm viˌɛtˈnɑm/", "vi": "Tớ đến từ Việt Nam", "r": [2]}, {"en": "I'm from Japan.", "ipa": "/aɪm frəm ʤəˈpæn/", "vi": "Tớ đến từ Nhật Bản", "r": [2]}, {"en": "I'm from Korea.", "ipa": "/aɪm frəm ˌkɔˈriə/", "vi": "Tớ đến từ Hàn Quốc", "r": [2]}, {"en": "I'm from Australia.", "ipa": "/aɪm frəm ɔˈstreɪljə/", "vi": "Tớ đến từ Úc", "r": [2]}], "vocab": [["Vietnam", "Việt Nam"], ["Japan", "Nhật Bản"], ["Korea", "Hàn Quốc"], ["Australia", "Úc"], ["France", "Pháp"], ["from", "từ"]], "formula": "Where are you from? – I'm from + nước", "note": "Hỏi về bạn khác: Where is she from? – She's from Japan."}, {"id": "d52", "day": 52, "unit": "me", "orig": true, "title": ["She's singing", ""], "titleSay": "She's singing", "tab": "She's singing", "vn": "Cô ấy đang…", "pic": ["🎤"], "bubbles": [["painting", "/ˈpeɪnɪŋ/ vẽ tranh"], ["swimming", "/sˈwɪmɪŋ/ bơi"]], "steps": [{"en": "She's painting.", "ipa": "/ʃiz ˈpeɪnɪŋ/", "vi": "Cô ấy đang vẽ tranh", "r": [1]}, {"en": "She's swimming.", "ipa": "/ʃiz sˈwɪmɪŋ/", "vi": "Cô ấy đang bơi", "r": [1]}, {"en": "She's singing.", "ipa": "/ʃiz ˈsɪŋɪŋ/", "vi": "Cô ấy đang hát", "r": [1]}, {"en": "She's jumping rope.", "ipa": "/ʃiz ˈʤəmpɪŋ roʊp/", "vi": "Cô ấy đang nhảy dây", "r": [1, 2]}, {"en": "She's eating noodles.", "ipa": "/ʃiz ˈitɪŋ ˈnudəlz/", "vi": "Cô ấy đang ăn mì", "r": [1, 2]}], "vocab": [["painting", "vẽ tranh"], ["swimming", "bơi"], ["singing", "hát"], ["jumping rope", "nhảy dây"], ["eating noodles", "ăn mì"], ["-ing", "đang (làm)"]], "formula": "S + is + V-ing", "note": "be + V-ing = đang làm. She's = She is."}, {"id": "d53", "day": 53, "unit": "me", "orig": true, "title": ["How old are you?", ""], "titleSay": "How old are you?", "tab": "How old are you?", "vn": "Bạn mấy tuổi?", "pic": ["🎂"], "bubbles": [["three", "/θri/ ba"], ["four", "/fɔr/ bốn"]], "steps": [{"en": "How old are you?", "ipa": "/haʊ oʊld ɑr ju/", "vi": "Bạn bao nhiêu tuổi?", "r": []}, {"en": "I'm three years old.", "ipa": "/aɪm θri jɪrz oʊld/", "vi": "Tớ ba tuổi.", "r": [1]}, {"en": "I'm four years old.", "ipa": "/aɪm fɔr jɪrz oʊld/", "vi": "Tớ bốn tuổi.", "r": [1]}, {"en": "I'm five years old.", "ipa": "/aɪm faɪv jɪrz oʊld/", "vi": "Tớ năm tuổi.", "r": [1]}, {"en": "I'm six years old.", "ipa": "/aɪm sɪks jɪrz oʊld/", "vi": "Tớ sáu tuổi.", "r": [1]}], "vocab": [["three", "ba"], ["four", "bốn"], ["five", "năm"], ["six", "sáu"], ["seven", "bảy"], ["how old", "bao nhiêu tuổi"], ["years old", "tuổi"]], "formula": "How old are you? – I'm + số + years old.", "note": "Hỏi về người khác: How old is your cat? – It's two years old."}, {"id": "d54", "day": 54, "unit": "family", "orig": true, "title": ["Who is she?", ""], "titleSay": "Who is she?", "tab": "Who is she?", "vn": "Cô ấy là ai?", "pic": ["👵"], "bubbles": [["grandma", "/ˈɡrænmɑ/ bà"], ["grandpa", "/ˈgrændˌpɑ/ ông"]], "steps": [{"en": "Who is she? She is my grandma.", "ipa": "/hu ɪz ʃi ʃi ɪz maɪ ˈɡrænmɑ/", "vi": "Cô ấy là ai? Bà ấy là bà của tớ.", "r": [6]}, {"en": "Who is he? He is my grandpa.", "ipa": "/hu ɪz hi hi ɪz maɪ ˈgrændˌpɑ/", "vi": "Cậu ấy là ai? Ông ấy là ông của tớ.", "r": [6]}, {"en": "Who is she? She is my sister.", "ipa": "/hu ɪz ʃi ʃi ɪz maɪ ˈsɪstər/", "vi": "Cô ấy là ai? Bạn ấy là chị/em gái của tớ.", "r": [6]}, {"en": "Who is he? He is my brother.", "ipa": "/hu ɪz hi hi ɪz maɪ ˈbrəðər/", "vi": "Cậu ấy là ai? Bạn ấy là anh/em trai của tớ.", "r": [6]}, {"en": "Who is she? She is my aunt.", "ipa": "/hu ɪz ʃi ʃi ɪz maɪ ɔnt/", "vi": "Cô ấy là ai? Cô ấy là cô/dì của tớ.", "r": [6]}], "vocab": [["grandma", "bà"], ["grandpa", "ông"], ["sister", "chị/em gái"], ["brother", "anh/em trai"], ["aunt", "cô/dì"], ["who", "ai"]], "formula": "Who is she/he? – She/He is my + người thân", "note": "she: nữ, he: nam."}, {"id": "d55", "day": 55, "unit": "family", "orig": true, "title": ["What's your job?", ""], "titleSay": "What's your job?", "tab": "What's your job?", "vn": "Bạn làm nghề gì?", "pic": ["🧑‍🚒"], "bubbles": [["doctor", "/ˈdɔktər/ bác sĩ"], ["farmer", "/ˈfɑrmər/ nông dân"]], "steps": [{"en": "What's your job?", "ipa": "/wʌts jɔr ʤɑb/", "vi": "Bạn làm nghề gì?", "r": []}, {"en": "I'm a doctor.", "ipa": "/aɪm ə ˈdɔktər/", "vi": "Tớ là bác sĩ", "r": [2]}, {"en": "I'm a farmer.", "ipa": "/aɪm ə ˈfɑrmər/", "vi": "Tớ là nông dân", "r": [2]}, {"en": "I'm a chef.", "ipa": "/aɪm ə ʃɛf/", "vi": "Tớ là đầu bếp", "r": [2]}, {"en": "I'm a pilot.", "ipa": "/aɪm ə ˈpaɪlət/", "vi": "Tớ là phi công", "r": [2]}], "vocab": [["doctor", "bác sĩ"], ["farmer", "nông dân"], ["chef", "đầu bếp"], ["pilot", "phi công"], ["firefighter", "lính cứu hỏa"], ["job", "nghề nghiệp"]], "formula": "What's your job? – I'm a + nghề", "note": "Hỏi người khác: What's his job? – He's a teacher."}, {"id": "d56", "day": 56, "unit": "family", "orig": true, "title": ["My mom is a nurse", ""], "titleSay": "My mom is a nurse", "tab": "My mom is a nurse", "vn": "Nghề của người thân", "pic": ["👩‍⚕️"], "bubbles": [["mom is a nurse", "/mɑm ɪz ə nərs/ mẹ"], ["dad is a driver", "/dæd ɪz ə ˈdraɪvər/ bố"]], "steps": [{"en": "My mom is a nurse.", "ipa": "/maɪ mɑm ɪz ə nərs/", "vi": "Mẹ tớ là y tá.", "r": [1, 2, 3, 4]}, {"en": "My dad is a driver.", "ipa": "/maɪ dæd ɪz ə ˈdraɪvər/", "vi": "Bố tớ là tài xế.", "r": [1, 2, 3, 4]}, {"en": "My aunt is a singer.", "ipa": "/maɪ ɔnt ɪz ə ˈsɪŋər/", "vi": "Dì tớ là ca sĩ.", "r": [1, 2, 3, 4]}, {"en": "My uncle is a cook.", "ipa": "/maɪ ˈəŋkəl ɪz ə kʊk/", "vi": "Chú tớ là đầu bếp.", "r": [1, 2, 3, 4]}, {"en": "My grandpa is a farmer.", "ipa": "/maɪ ˈgrændˌpɑ ɪz ə ˈfɑrmər/", "vi": "Ông tớ là nông dân.", "r": [1, 2, 3, 4]}], "vocab": [["mom is a nurse", "mẹ"], ["dad is a driver", "bố"], ["aunt is a singer", "dì"], ["uncle is a cook", "chú"], ["grandpa is a farmer", "ông"], ["nurse", "y tá"], ["driver", "tài xế"], ["singer", "ca sĩ"], ["cook", "đầu bếp"]], "formula": "My + người thân + is a + nghề", "note": "Kể nghề của người thân: My mom is a…."}, {"id": "d57", "day": 57, "unit": "family", "orig": true, "title": ["My dad is strong", ""], "titleSay": "My dad is strong", "tab": "My dad is strong", "vn": "Người thân thế nào?", "pic": ["💪"], "bubbles": [["dad is strong", "/dæd ɪz strɔŋ/ bố"], ["mom is funny", "/mɑm ɪz ˈfəni/ mẹ"]], "steps": [{"en": "My dad is strong.", "ipa": "/maɪ dæd ɪz strɔŋ/", "vi": "Bố tớ thật khỏe.", "r": [1, 2, 3]}, {"en": "My mom is funny.", "ipa": "/maɪ mɑm ɪz ˈfəni/", "vi": "Mẹ tớ thật vui tính.", "r": [1, 2, 3]}, {"en": "My sister is smart.", "ipa": "/maɪ ˈsɪstər ɪz smɑrt/", "vi": "Chị tớ thật thông minh.", "r": [1, 2, 3]}, {"en": "My grandma is gentle.", "ipa": "/maɪ ˈɡrænmɑ ɪz ˈʤɛnəl/", "vi": "Bà tớ thật hiền.", "r": [1, 2, 3]}, {"en": "My baby is tiny.", "ipa": "/maɪ ˈbeɪbi ɪz ˈtaɪni/", "vi": "Em bé nhà tớ bé xíu.", "r": [1, 2, 3]}], "vocab": [["dad is strong", "bố"], ["mom is funny", "mẹ"], ["sister is smart", "chị"], ["grandma is gentle", "bà"], ["baby is tiny", "em bé"], ["strong", "khỏe"], ["funny", "vui tính"], ["smart", "thông minh"], ["gentle", "hiền"]], "formula": "My + người thân + is + adj", "note": "Khen người thân: My mom is funny."}, {"id": "d58", "day": 58, "unit": "family", "orig": true, "title": ["Who is this?", ""], "titleSay": "Who is this?", "tab": "Who is this?", "vn": "Đây là ai?", "pic": ["📸"], "bubbles": [["best friend", "/bɛst frɛnd/ bạn thân"], ["neighbour", "/ˈneɪbər/ hàng xóm"]], "steps": [{"en": "Who is this? This is my best friend.", "ipa": "/hu ɪz ðɪs ðɪs ɪz maɪ bɛst frɛnd/", "vi": "Đây là ai? Đây là bạn thân của tớ.", "r": [6, 7]}, {"en": "Who is this? This is my neighbour.", "ipa": "/hu ɪz ðɪs ðɪs ɪz maɪ ˈneɪbər/", "vi": "Đây là ai? Đây là hàng xóm của tớ.", "r": [6]}, {"en": "Who is this? This is my baby brother.", "ipa": "/hu ɪz ðɪs ðɪs ɪz maɪ ˈbeɪbi ˈbrəðər/", "vi": "Đây là ai? Đây là em trai nhỏ của tớ.", "r": [6, 7]}, {"en": "Who is this? This is my dog.", "ipa": "/hu ɪz ðɪs ðɪs ɪz maɪ dɔg/", "vi": "Đây là ai? Đây là con chó của tớ.", "r": [6]}, {"en": "Who is that? That is my teacher.", "ipa": "/hu ɪz ðət ðət ɪz maɪ ˈtiʧər/", "vi": "Kia là ai? Kia là cô giáo của tớ.", "r": [6]}], "vocab": [["best friend", "bạn thân"], ["neighbour", "hàng xóm"], ["baby brother", "em trai nhỏ"], ["dog", "con chó"], ["teacher", "cô giáo"], ["this", "người/vật ở gần"], ["that", "người/vật ở xa"]], "formula": "Who is this/that? – This is my + N", "note": "this: ở gần; that: ở xa."}, {"id": "d59", "day": 59, "unit": "family", "orig": true, "title": ["Is this your…?", ""], "titleSay": "Is this your?", "tab": "Is this your…?", "vn": "Đây có phải … của bạn?", "pic": ["🔍"], "bubbles": [["mom", "/mɑm/ mẹ"], ["bike", "/baɪk/ xe đạp"]], "steps": [{"en": "Is this your mom? Yes, it is.", "ipa": "/ɪz ðɪs jɔr mɑm jɛs ɪt ɪz/", "vi": "Đây có phải mẹ của bạn không? Đúng rồi.", "r": [3]}, {"en": "Is this your bike? Yes, it is.", "ipa": "/ɪz ðɪs jɔr baɪk jɛs ɪt ɪz/", "vi": "Đây có phải xe đạp của bạn không? Đúng rồi.", "r": [3]}, {"en": "Is this your cat? No, it's my friend's cat.", "ipa": "/ɪz ðɪs jɔr kæt noʊ ɪts maɪ frɛndz kæt/", "vi": "Đây có phải con mèo của bạn không? Không, đó là mèo của bạn tớ.", "r": [3]}, {"en": "Is this your hat? No, it's my dad's hat.", "ipa": "/ɪz ðɪs jɔr hæt noʊ ɪts maɪ dædz hæt/", "vi": "Đây có phải cái mũ của bạn không? Không, đó là mũ của bố tớ.", "r": [3]}, {"en": "Is this your book? Yes, it is!", "ipa": "/ɪz ðɪs jɔr bʊk jɛs ɪt ɪz/", "vi": "Đây có phải quyển sách của bạn không? Đúng rồi!", "r": [3]}], "vocab": [["mom", "mẹ"], ["bike", "xe đạp"], ["cat", "con mèo"], ["hat", "cái mũ"], ["book", "quyển sách"], ["Yes, it is.", "Đúng rồi."], ["No, it isn't.", "Không phải."]], "formula": "Is this your + N? – Yes, it is. / No, it isn't.", "note": "Trả lời ngắn: Yes, it is. / No, it isn't."}, {"id": "d60", "day": 60, "unit": "family", "orig": true, "title": ["I love my family!", ""], "titleSay": "I love my family!", "tab": "I love my family!", "vn": "Tớ yêu gia đình", "pic": ["❤️"], "bubbles": [["build blocks with my brother", "/bɪld blɑks wɪθ maɪ ˈbrəðər/ xếp hình với anh/em trai"], ["cook with my mom", "/kʊk wɪθ maɪ mɑm/ nấu ăn với mẹ"]], "steps": [{"en": "I build blocks with my brother.", "ipa": "/aɪ bɪld blɑks wɪθ maɪ ˈbrəðər/", "vi": "Tớ xếp hình với anh/em trai", "r": [1, 2, 3, 4, 5]}, {"en": "I cook with my mom.", "ipa": "/aɪ kʊk wɪθ maɪ mɑm/", "vi": "Tớ nấu ăn với mẹ", "r": [1, 2, 3, 4]}, {"en": "I plant flowers with my dad.", "ipa": "/aɪ plænt flaʊərz wɪθ maɪ dæd/", "vi": "Tớ trồng hoa với bố", "r": [1, 2, 3, 4, 5]}, {"en": "I walk with my grandpa.", "ipa": "/aɪ wɔk wɪθ maɪ ˈgrændˌpɑ/", "vi": "Tớ đi dạo với ông", "r": [1, 2, 3, 4]}, {"en": "I love my family!", "ipa": "/aɪ ləv maɪ ˈfæməli/", "vi": "Tớ yêu gia đình mình!", "r": [1, 2, 3]}], "vocab": [["build blocks with my brother", "xếp hình với anh/em trai"], ["cook with my mom", "nấu ăn với mẹ"], ["plant flowers with my dad", "trồng hoa với bố"], ["walk with my grandpa", "đi dạo với ông"], ["love my family", "yêu gia đình"], ["with", "với, cùng"]], "formula": "S + V + with + my + người thân", "note": "with my … = cùng với … của tớ."}]
 ];
+LESSONS.forEach(l=>{ if(!l.unit) l.unit = "basic"; });
+
+
+const UNITS = [["abc", "🔤", "Bảng chữ cái", "Day 1"], ["basic", "⭐", "Phần 1 · Mẫu câu cơ bản", "Day 2 – 15"], ["see", "👀", "Nhìn, cảm nhận, phải làm", "Day 16 – 20"], ["class", "🏫", "Ở lớp học", "Day 21 – 24"], ["body", "😊", "Cơ thể, cảm xúc, quần áo", "Day 25 – 29"], ["gift", "🎁", "Quà, con vật, màu sắc", "Day 30 – 35"], ["where", "🗺️", "Đi đâu, ở đâu, khi nào", "Day 36 – 40"], ["friend", "🤝", "Bạn bè và lớp học", "Day 41 – 45"], ["time", "⏰", "Số đếm và thời gian", "Day 46 – 49"], ["me", "🌏", "Quần áo, quê hương, tuổi", "Day 50 – 53"], ["family", "👨‍👩‍👧", "Gia đình", "Day 54 – 60"]];
+const ABC = [["A", "ay", "apple", "🍎", "quả táo"], ["B", "bee", "ball", "⚽", "quả bóng"], ["C", "see", "cat", "🐱", "con mèo"], ["D", "dee", "dog", "🐶", "con chó"], ["E", "ee", "egg", "🥚", "quả trứng"], ["F", "ef", "fish", "🐟", "con cá"], ["G", "gee", "grapes", "🍇", "chùm nho"], ["H", "aitch", "hat", "👒", "cái mũ"], ["I", "eye", "ice cream", "🍦", "kem"], ["J", "jay", "juice", "🧃", "nước ép"], ["K", "kay", "kite", "🪁", "con diều"], ["L", "el", "lion", "🦁", "sư tử"], ["M", "em", "moon", "🌙", "mặt trăng"], ["N", "en", "nest", "🪺", "tổ chim"], ["O", "oh", "orange", "🍊", "quả cam"], ["P", "pee", "pig", "🐷", "con lợn"], ["Q", "cue", "queen", "👸", "nữ hoàng"], ["R", "are", "rainbow", "🌈", "cầu vồng"], ["S", "ess", "sun", "☀️", "mặt trời"], ["T", "tee", "tiger", "🐯", "con hổ"], ["U", "you", "umbrella", "☂️", "cái ô"], ["V", "vee", "van", "🚐", "xe tải nhỏ"], ["W", "double you", "watch", "⌚", "đồng hồ đeo tay"], ["X", "ex", "fox", "🦊", "con cáo"], ["Y", "why", "yo-yo", "🪀", "con yo-yo"], ["Z", "zee", "zebra", "🦓", "ngựa vằn"]];
 
 /* ---------- Speech ---------- */
 const synth = window.speechSynthesis;
@@ -405,6 +523,9 @@ else document.getElementById("warn").style.display="block";
 
 /* Một số giọng (nhất là trên iPad/iPhone) đọc chữ "I" đứng một mình thành "capital I".
    Đọc bằng từ đồng âm "eye" /aɪ/ thì phát âm đúng như đại từ "I". */
+/* Tiếng Việt có thanh điệu: giữ nguyên cao độ và tốc độ mặc định để giọng đọc không làm méo nguyên âm/dấu
+   (ví dụ "bé" nghe thành "bớ"); thêm dấu chấm cuối câu để ngữ điệu kết thúc tự nhiên. */
+function viText(t){ t = String(t).normalize("NFC").trim(); return /[.!?…]$/.test(t) ? t : t + "."; }
 function speakable(text){
   if(/^\s*I\s*[.!?]?\s*$/.test(text)) return "eye";
   return text;
@@ -422,10 +543,9 @@ function speakSeq(items, onDone){
     if(i>=items.length){ clearHighlights(); onDone && onDone(); return; }
     const it = items[i++];
     if(it.lang==="vi" && !viVoice){ next(); return; }
-    const u = new SpeechSynthesisUtterance(it.lang==='vi' ? it.text : speakable(it.text));
-    if(it.lang==="vi"){ u.voice=viVoice; u.lang=viVoice.lang; u.rate=0.9; }
-    else { if(enVoice){u.voice=enVoice; u.lang=enVoice.lang;} else u.lang="en-US"; u.rate=rate(); }
-    u.pitch = 1.05;
+    const u = new SpeechSynthesisUtterance(it.lang==='vi' ? viText(it.text) : speakable(it.text));
+    if(it.lang==="vi"){ u.voice=viVoice; u.lang=viVoice.lang; u.rate=1; u.pitch=1; }
+    else { if(enVoice){u.voice=enVoice; u.lang=enVoice.lang;} else u.lang="en-US"; u.rate=rate(); u.pitch=1.05; }
     if(it.el) u.onstart = ()=>{ if(my===token){ clearHighlights(); it.el.classList.add("speaking"); } };
     if(it.words) u.onboundary = e=>{
       if(e.name && e.name!=="word") return;
@@ -446,26 +566,108 @@ function clearHighlights(){ document.querySelectorAll(".speaking").forEach(e=>e.
 const esc = s => s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
-function wordsHTML(en, keyIdx){
-  let pos = 0;
-  return en.split(" ").map((w,i)=>{
+function wordsHTML(en, red){
+  let pos = 0; const ws = en.split(" ");
+  return ws.map((w,i)=>{
     const s = en.indexOf(w,pos); pos = s + w.length;
-    const isKey = keyIdx.includes(i) || i===en.split(" ").length-1;
+    const isKey = red ? red.includes(i) : i===ws.length-1;   // mặc định: từ mới (cuối) tô đỏ như sách
     return `<span class="w${isKey?" k":""}" data-s="${s}" data-e="${s+w.length}">${esc(w)}</span>`;
   }).join(" ");
 }
 
 function renderTabs(cur){
-  document.getElementById("tabs").innerHTML = LESSONS.map((l,i)=>
-    `<button role="tab" aria-selected="${l.id===cur}" data-id="${l.id}"><span class="n">${i+1}</span>${esc(l.title.join("").replace("...",""))}${l.extra?" ✨":""}${lessonDone(l)?' <span class="medal">🏅</span>':""}</button>`
-  ).join("") + `<button role="tab" class="game-tab" aria-selected="${cur===GAME_ID}" data-id="${GAME_ID}">🎮 Trò chơi</button>`;
-  document.querySelectorAll("#tabs button").forEach(b=> b.onclick = ()=>{ location.hash = b.dataset.id; });
+  const L = LESSONS.find(l=>l.id===cur);
+  document.getElementById("tocTop").classList.toggle("on", !cur || cur==="toc");
+  document.getElementById("gameTop").classList.toggle("on", cur===GAME_ID);
+  document.getElementById("crumb").textContent = L ? `Day ${L.day} · ${L.tab || L.title.join("").replace("...","").trim()}` : (cur==="abc" ? "Day 1 · Bảng chữ cái" : "");
+}
+document.getElementById("tocTop").onclick = ()=>{ const L = LESSONS.find(l=>"#"+l.id===location.hash); location.hash = L ? "unit-"+L.unit : "muc-luc"; };
+document.getElementById("gameTop").onclick = ()=>{ location.hash = GAME_ID; };
+document.getElementById("logoHome").onclick = ()=>{ location.hash = "muc-luc"; };
+
+/* ================= Mục lục ================= */
+const lastKey = "lastLesson";
+function lessonTitle(l){ return l.tab || l.title.join("").replace("...","").trim(); }
+function renderTOC(){
+  renderTabs("toc"); stopPractice(); hideCoach();
+  const lastId = store.get(lastKey); const last = LESSONS.find(l=>l.id===lastId);
+  const nxt = last || LESSONS[0];
+  const done = LESSONS.filter(lessonDone).length;
+  $("hint").innerHTML = "📚 Chọn một bài để học. Bài có 🏅 là bé đã luyện nói đạt cả bài (chế độ Bé nói theo).";
+  $("page").innerHTML = `
+  <section class="toc">
+    <div class="toc-head">
+      <div><h1>📚 Mục lục</h1><p>${LESSONS.length + 1} bài · ${done} bài có 🏅</p></div>
+      <button class="btn" id="cont">▶ ${last ? "Học tiếp" : "Bắt đầu"}: Day ${nxt.day} · ${esc(lessonTitle(nxt))}</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="🔍 Tìm bài: số Day (vd 35) hoặc từ tiếng Anh (vd colour)" autocomplete="off">
+    <div class="chips">${UNITS.map(u=>`<a class="chip" href="#unit-${u[0]}">${u[1]} ${esc(u[2])}</a>`).join("")}</div>
+    <div id="units"></div>
+  </section>`;
+  const draw = q=>{
+    let html = "";
+    UNITS.forEach(([uid,icon,name,sub])=>{
+      if(uid==="abc"){
+        if(q && !"abc chữ cái alphabet 1".includes(q)) return;
+        html += `<section class="unit" id="unit-abc"><h2><span>${icon}</span>${esc(name)} <small>${esc(sub)}</small></h2>
+          <div class="lcards"><button class="lcard" data-go="abc"><span class="lnum">Day 1</span><span class="lpic">🔤</span><span class="lt">A B C</span><span class="lv">Bảng chữ cái</span></button></div></section>`;
+        return;
+      }
+      const all = LESSONS.filter(l=>l.unit===uid);
+      const ls = all.filter(l=>{
+        if(!q) return true;
+        if(/^\d+$/.test(q)) return String(l.day)===q;
+        return [lessonTitle(l), l.vn, l.formula, ...l.steps.map(s=>s.en), ...l.vocab.map(v=>v.join(" "))].join(" ").toLowerCase().includes(q);
+      });
+      if(!ls.length) return;
+      html += `<section class="unit" id="unit-${uid}"><h2><span>${icon}</span>${esc(name)} <small>${esc(sub)} · ${all.filter(lessonDone).length}/${all.length} 🏅</small></h2>
+        <div class="lcards">${ls.map(l=>`
+          <button class="lcard ${lessonDone(l)?"done":""} ${l.id===lastId?"last":""}" data-go="${l.id}">
+            <span class="lnum">Day ${l.day}</span><span class="lpic">${l.pic.join("")}</span>
+            <span class="lt">${esc(lessonTitle(l))}</span><span class="lv">${esc(l.vn)}</span>
+            <span class="lst">${lessonDone(l)?"🏅":l.id===lastId?"📍":""}</span>
+          </button>`).join("")}</div></section>`;
+    });
+    $("units").innerHTML = html || `<p class="hint">Không tìm thấy bài nào. Thử số Day hoặc từ khác nhé.</p>`;
+    $("units").querySelectorAll("[data-go]").forEach(b=> b.onclick = ()=>{ location.hash = b.dataset.go; });
+  };
+  draw("");
+  const s = $("search"); s.oninput = ()=> draw(s.value.trim().toLowerCase());
+  $("cont").onclick = ()=>{ location.hash = nxt.id; };
+  const hh = location.hash.slice(1);
+  if(/^unit-/.test(hh)){ const el = document.getElementById(hh); el && el.scrollIntoView({block:"start"}); }
+  else window.scrollTo({top:0});
+}
+
+/* ================= Bảng chữ cái ================= */
+function renderABC(){
+  renderTabs("abc"); stopPractice(); hideCoach();
+  $("hint").innerHTML = "🔤 Bé bấm vào một chữ cái để nghe tên chữ và một từ bắt đầu bằng chữ đó.";
+  $("page").innerHTML = `
+  <section class="page"><div class="content">
+    <div class="abc-show" id="abcShow"><span class="abc-big">Aa</span><span class="abc-pic">🍎</span><span class="abc-word">apple</span></div>
+    <div class="abc-grid">${ABC.map((a,i)=>`<button class="abc" data-i="${i}"><b>${a[0]}</b><small>${a[3]}</small></button>`).join("")}</div>
+    <div class="actions"><button class="btn" id="abcAll">🔤 Đọc cả bảng</button><button class="btn alt" id="abcToc">☰ Mục lục</button><button class="btn alt" id="abcNext">Day 2 →</button></div>
+  </div><aside class="side"><div class="day">Bài<br>1</div></aside></section>`;
+  const show = i=>{ const a=ABC[i]; $("abcShow").innerHTML = `<span class="abc-big">${a[0]}${a[0].toLowerCase()}</span><span class="abc-pic">${a[3]}</span><span class="abc-word">${esc(a[2])}<small>${esc(a[4])}</small></span>`;
+    document.querySelectorAll(".abc").forEach((b,k)=>b.classList.toggle("sel",k===i)); };
+  document.querySelectorAll(".abc").forEach(b=> b.onclick = ()=>{ const a = ABC[+b.dataset.i]; show(+b.dataset.i);
+    const items = [{text:a[1]+".", lang:"en", gap:250},{text:`${a[1]}, is for ${a[2]}.`, lang:"en"}];
+    if(readVi) items.push({text:a[4], lang:"vi"});
+    speakSeq(items); });
+  $("abcAll").onclick = ()=> speakSeq(ABC.map((a,i)=>({text:a[1], lang:"en", gap:200, el:document.querySelector(`.abc[data-i="${i}"]`)})));
+  $("abcToc").onclick = ()=>{ location.hash = "unit-abc"; };
+  $("abcNext").onclick = ()=>{ location.hash = LESSONS[0].id; };
+  window.scrollTo({top:0});
 }
 
 function render(){
   const id = (location.hash||"").slice(1);
   if(id===GAME_ID){ renderTabs(GAME_ID); stopPractice(); hideCoach(); renderGame(); return; }
-  const L = LESSONS.find(l=>l.id===id) || LESSONS[0];
+  if(id==="abc"){ renderABC(); return; }
+  const L = LESSONS.find(l=>l.id===id);
+  if(!L){ renderTOC(); return; }
+  store.set(lastKey, L.id);
   const idx = LESSONS.indexOf(L);
   renderTabs(L.id);
   stopPractice(); hideCoach();
@@ -476,7 +678,7 @@ function render(){
       <div class="title-row">
         <div class="title">
           <h1 id="h1" title="Bấm để nghe">${esc(L.title[0])}<span class="r">${esc(L.title[1])}</span></h1>
-          <p>${esc(L.vn)}</p>
+          <p>${esc(L.vn)}${L.orig?' <span class="orig">✨ câu ví dụ mới</span>':""}</p>
           <div class="bubbles">${L.bubbles.map(b=>`<button class="bubble" data-say="${esc(b[0])}"><b>${esc(b[0])}</b><span>${esc(b[1])}</span></button>`).join("")}</div>
         </div>
         <div class="pic" aria-hidden="true">${L.pic.join("")}</div>
@@ -484,10 +686,10 @@ function render(){
 
       <ol class="steps">
         ${L.steps.map((s,i)=>`
-        <li class="step" data-i="${i}" tabindex="0" role="button" aria-label="Nghe: ${esc(s.en)}">
+        <li class="step${s.en.length>26?" long":""}${s.en.length>44?" xlong":""}" data-i="${i}" tabindex="0" role="button" aria-label="Nghe: ${esc(s.en)}">
           <div class="star">★</div>
           <div>
-            <div class="en">${wordsHTML(s.en, i===0?[0]:[])}</div>
+            <div class="en">${wordsHTML(s.en, s.r)}</div>
             <div class="ipa">${esc(s.ipa)}</div>
             <div class="vi">${esc(s.vi)}</div>
             <div class="got">${starStr(getStars(L.id,i))}</div>
@@ -509,8 +711,9 @@ function render(){
       <div class="actions">
         <button class="btn" id="readAll">${followMode ? "🎤 Luyện nói cả bài" : "▶ Đọc cả bài"}</button>
         <button class="btn alt" id="stop">⏹ Dừng</button>
-        ${idx>0?`<button class="btn alt" id="prev">← Bài trước</button>`:""}
-        ${idx<LESSONS.length-1?`<button class="btn alt" id="next">Bài sau →</button>`:""}
+        <button class="btn alt" id="tocBtn">☰ Mục lục</button>
+        ${idx>0?`<button class="btn alt" id="prev">← Day ${LESSONS[idx-1].day}</button>`:`<button class="btn alt" id="prevAbc">← Day 1</button>`}
+        ${idx<LESSONS.length-1?`<button class="btn alt" id="next">Day ${LESSONS[idx+1].day} →</button>`:""}
       </div>
     </div>
     <aside class="side"><div class="day">Bài<br>${L.day}</div></aside>
@@ -547,6 +750,8 @@ function render(){
     : "👆 Bé bấm vào <b>từng dòng</b> để nghe đọc. Bấm vào chữ trong khung xanh hoặc ô “Từ vựng” để nghe từng từ.";
   const p=document.getElementById("prev"), n=document.getElementById("next");
   if(p) p.onclick=()=>{ location.hash = LESSONS[idx-1].id; };
+  document.getElementById("tocBtn").onclick = ()=>{ location.hash = "unit-"+L.unit; };
+  const pa = document.getElementById("prevAbc"); if(pa) pa.onclick = ()=>{ location.hash = "abc"; };
   if(n) n.onclick=()=>{ location.hash = LESSONS[idx+1].id; };
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -557,39 +762,56 @@ let followMode = false, runId = 0, currentRec = null, audioCtx = null, coachCtx 
 
 // Words speech engines often hear instead of what a child says
 const HOMO = {
-  eye:"i", aye:"i", ai:"i", hi:"i", high:"i", ay:"i",
+  eye:"i", aye:"i", ai:"i", hi:"i", ay:"i",
   sea:"see", c:"see", si:"see", seeing:"see",
   u:"you", yu:"you", ya:"you", r:"are", our:"are",
-  uh:"a", ah:"a", an:"a", the:"a",
-  doug:"dog", dug:"dog", dogs:"dog", boi:"boy", boys:"boy", girls:"girl", gal:"girl",
-  pets:"pet", tigers:"tiger", apple:"apples", ran:"run", running:"run", balls:"ball", bowl:"ball",
-  half:"have", has:"have", ken:"can", cant:"can", dis:"this", these:"this",
-  fest:"fast", read:"red", ham:"am", em:"am", m:"am", itt:"it"
+  uh:"a", ah:"a", an:"a", duh:"the", da:"the",
+  dogs:"dog", boi:"boy", boys:"boy", girls:"girl", gal:"girl",
+  pets:"pet", tigers:"tiger", balls:"ball", bowl:"ball",
+  half:"have", has:"have", ken:"can", cant:"can", dis:"this", these:"this", dat:"that",
+  ham:"am", em:"am", m:"am", itt:"it",
+  lions:"lion", q:"cute", hai:"high", birds:"bird", bert:"bird", burt:"bird", sang:"sing", singing:"sing",
+  hens:"hen", hand:"hen", cats:"cat", cad:"cat", fad:"fat", yours:"your", ur:"your", friends:"friend",
+  hey:"they", day:"they", likes:"like", play:"playing", plain:"playing", foot:"football", soccer:"football",
+  shared:"share", sure:"share", cakes:"cake", yummi:"yummy", jumping:"jump", jumps:"jump", waters:"water"
 };
-const CONTRACT = { "i'm":"i am", "im":"i am", "it's":"it is", "its":"it is", "you're":"you are", "youre":"you are", "that's":"that is" };
-
+const CONTRACT = {
+  "i'm":"i am", "im":"i am", "it's":"it is", "its":"it is", "you're":"you are", "youre":"you are",
+  "that's":"that is", "thats":"that is", "we're":"we are", "were":"we are", "let's":"let us", "lets":"let us",
+  "he's":"he is", "they're":"they are"
+};
+function normWord(w){ return w.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z']/g,""); }
 function normWords(text){
-  const raw = (text||"").toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
   const out = [];
-  raw.forEach(w=>{ const c = CONTRACT[w]; (c ? c.split(" ") : [w.replace(/'/g,"")]).forEach(x=>out.push(HOMO[x]||x)); });
+  (text||"").split(/\s+/).map(normWord).filter(Boolean).forEach(w=>{
+    const c = CONTRACT[w]; (c ? c.split(" ") : [w.replace(/'/g,"")]).forEach(x=>out.push(HOMO[x]||x));
+  });
   return out;
 }
-function targetWords(en){ return en.toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean); }
+/* tách câu mẫu thành token (mở rộng We're → we are, Let's → let us), nhớ token thuộc từ hiển thị nào */
+function targetTokens(en){
+  const disp = en.split(" "), toks = [];
+  disp.forEach((d,di)=>{ const w = normWord(d); const c = CONTRACT[w];
+    (c ? c.split(" ") : [w.replace(/'/g,"")]).forEach(x=> x && toks.push({w:x, di})); });
+  return {disp, toks};
+}
+function targetWords(en){ return en.split(" "); }
 
-/* grade one transcript against target sentence */
+/* chấm 1 câu bé nói so với câu mẫu; hit[] tính theo từng từ hiển thị */
 function gradeOne(en, heardText){
-  const tw = targetWords(en);
+  const {disp, toks} = targetTokens(en);
   const pool = normWords(heardText);
-  const hit = tw.map(t=>{
-    const k = pool.findIndex(h=> h===t || (t.length>3 && (h===t+"s" || h+"s"===t)));
+  const tokHit = toks.map(t=>{
+    const k = pool.findIndex(h=> h===t.w || (t.w.length>3 && (h===t.w+"s" || h+"s"===t.w)));
     if(k>=0){ pool.splice(k,1); return true; }
     return false;
   });
-  const content = tw.map((t,i)=>({t,ok:hit[i]})).filter(x=>x.t!=="a");   // "a" is often swallowed
-  const frac = content.length ? content.filter(x=>x.ok).length / content.length : 0;
+  const hit = disp.map((_,di)=> toks.every((t,j)=> t.di!==di || tokHit[j]));
+  const content = toks.map((t,j)=>({t:t.w, ok:tokHit[j]})).filter(x=>x.t!=="a" && x.t!=="the");   // "a", "the" hay bị nuốt
+  const frac = content.length ? content.filter(x=>x.ok).length / content.length : (tokHit.every(Boolean)?1:0);
   let stars = frac===1 ? 3 : frac>=0.66 ? 2 : frac>=0.34 ? 1 : 0;
-  // Single word "I" is very hard for engines: any clear speech counts as a good try
-  if(tw.length===1 && stars===0 && normWords(heardText).length) stars = 2;
+  // Một từ đứng riêng (I, The, My…) rất khó nhận dạng: nói rõ ràng là tính đạt
+  if(disp.length===1 && stars===0 && normWords(heardText).length) stars = 2;
   return {hit, stars, frac, heard: heardText};
 }
 function grade(en, alts){
@@ -735,10 +957,10 @@ async function practiceAll(L, stepEls){
     if(st<2){ await sleep(600); st = await practice(L, i, stepEls[i], true); if(st===null) return; }
     await sleep(900);
   }
-  const total = L.steps.reduce((a,_,i)=>a+getStars(L.id,i),0);
-  showCoach({face:"🏆", msg:`Hoàn thành bài! Bé được ${total}/12 sao`, stars: total>=10 ? "🎉🎉🎉" : "👏👏"});
-  if(total>=10) confetti();
-  await say([{text: total>=10 ? "Amazing! You did it!" : "Good job! Let's practice again!", lang:"en"}]);
+  const total = L.steps.reduce((a,_,i)=>a+getStars(L.id,i),0), max = L.steps.length*3, great = total >= max*0.8;
+  showCoach({face:"🏆", msg:`Hoàn thành bài! Bé được ${total}/${max} sao`, stars: great ? "🎉🎉🎉" : "👏👏"});
+  if(great) confetti();
+  await say([{text: great ? "Amazing! You did it!" : "Good job! Let's practice again!", lang:"en"}]);
 }
 
 $("coachMic").onclick = ()=>{
@@ -770,26 +992,41 @@ const GAME_ID = "tro-choi";
 const ROUNDS = 10;
 // g = nhóm nghĩa: hai thẻ cùng nhóm không bao giờ xuất hiện chung (vd. dog / pet)
 const G_WORDS = [
-  {say:"tiger", pic:"🐯", vi:"con hổ",   g:"tiger"},
-  {say:"dog",   pic:"🐕", vi:"con chó",  g:"dog"},
-  {say:"pet",   pic:"🐶", vi:"thú cưng", g:"dog"},
-  {say:"boy",   pic:"👦", vi:"cậu bé",   g:"boy"},
-  {say:"girl",  pic:"👧", vi:"cô gái",   g:"girl"},
-  {say:"apple", pic:"🍎", vi:"quả táo",  g:"apple"},
-  {say:"ball",  pic:"⚽", vi:"quả bóng", g:"ball"},
-  {say:"run",   pic:"🏃", vi:"chạy",     g:"run"},
-  {say:"see",   pic:"👀", vi:"nhìn thấy",g:"see"},
+  {say:"tiger",    pic:"🐯", vi:"con hổ",    g:"tiger"},
+  {say:"pet",      pic:"🐶", vi:"thú cưng",  g:"pet"},
+  {say:"boy",      pic:"👦", vi:"cậu bé",    g:"boy"},
+  {say:"girl",     pic:"👧", vi:"cô gái",    g:"girl"},
+  {say:"ball",     pic:"🏐", vi:"quả bóng",  g:"ball"},
+  {say:"football", pic:"⚽", vi:"bóng đá",   g:"ball"},
+  {say:"lion",     pic:"🦁", vi:"sư tử",     g:"lion"},
+  {say:"jump",     pic:"🤸", vi:"nhảy",      g:"jump"},
+  {say:"bird",     pic:"🐦", vi:"con chim",  g:"bird"},
+  {say:"sing",     pic:"🎶", vi:"hát",       g:"bird"},
+  {say:"hen",      pic:"🐔", vi:"gà mái",    g:"bird"},
+  {say:"cat",      pic:"🐱", vi:"con mèo",   g:"cat"},
+  {say:"friend",   pic:"👫", vi:"bạn",       g:"friend"},
+  {say:"water",    pic:"💧", vi:"nước",      g:"water"},
+  {say:"cake",     pic:"🍰", vi:"bánh",      g:"cake"},
+  {say:"see",      pic:"👀", vi:"nhìn thấy", g:"see"},
 ];
 const G_SENTS = [
-  {say:"I see a tiger.",     pic:"👀🐯", vi:"Tôi thấy một con hổ",       g:"tiger"},
-  {say:"I have a pet.",      pic:"🐶",   vi:"Tôi có một con vật cưng",   g:"dog"},
-  {say:"It is a dog.",       pic:"🐕",   vi:"Nó là một con chó",         g:"dog"},
-  {say:"You are a boy.",     pic:"👦",   vi:"Bạn là một cậu bé",         g:"boy"},
-  {say:"I am a girl.",       pic:"👧",   vi:"Tôi là một cô gái",         g:"girl"},
-  {say:"I like red apples.", pic:"🍎🍎", vi:"Tôi thích những quả táo đỏ", g:"apple"},
-  {say:"This is my ball.",   pic:"⚽",   vi:"Đây là quả bóng của tôi",   g:"ball"},
-  {say:"I can run fast.",    pic:"🏃💨", vi:"Tôi có thể chạy nhanh",     g:"run"},
+  {say:"I see a tiger.",               pic:"👀🐯", vi:"Tôi thấy một con hổ",               g:"tiger"},
+  {say:"I have a pet.",                pic:"🐶",   vi:"Tôi có một con vật cưng",           g:"pet"},
+  {say:"You are a boy.",               pic:"👦",   vi:"Bạn là một cậu bé",                 g:"boy"},
+  {say:"I am a girl.",                 pic:"👧",   vi:"Tôi là một cô gái",                 g:"girl"},
+  {say:"It is a ball.",                pic:"🏐",   vi:"Nó là một quả bóng",                g:"ball"},
+  {say:"The lion is cute.",            pic:"🦁",   vi:"Con sư tử thật dễ thương",          g:"lion"},
+  {say:"He can jump high.",            pic:"🤸⬆️", vi:"Anh ấy có thể nhảy cao",            g:"jump"},
+  {say:"My bird can sing.",            pic:"🐦🎶", vi:"Con chim của tôi có thể hát",       g:"bird"},
+  {say:"This is a hen.",               pic:"🐔",   vi:"Đây là một con gà mái",             g:"bird"},
+  {say:"This is your fat cat.",        pic:"🐱",   vi:"Đây là con mèo béo của bạn",        g:"cat"},
+  {say:"That is my good friend.",      pic:"👫",   vi:"Đó là người bạn tốt của tôi",       g:"friend"},
+  {say:"We're playing in the water.",  pic:"🏊💦", vi:"Chúng tôi đang chơi ở trong nước",  g:"water"},
+  {say:"They like playing football.",  pic:"⚽",   vi:"Họ thích chơi bóng đá",             g:"ball"},
+  {say:"Let's share this yummy cake.", pic:"🍰",   vi:"Hãy cùng chia sẻ cái bánh ngon này", g:"cake"},
 ];
+G_WORDS.push(...[{"say": "frog", "pic": "🐸", "vi": "con ếch", "g": "d16-frog"}, {"say": "rainbow", "pic": "🌈", "vi": "cầu vồng", "g": "d16-rainbow"}, {"say": "snail", "pic": "🐌", "vi": "con ốc sên", "g": "d16-snail"}, {"say": "kite", "pic": "🪁", "vi": "con diều", "g": "d16-kite"}, {"say": "star", "pic": "⭐", "vi": "ngôi sao", "g": "d16-star"}, {"say": "hot", "pic": "🥵", "vi": "nóng", "g": "d17-hot"}, {"say": "cold", "pic": "🥶", "vi": "lạnh", "g": "d17-cold"}, {"say": "sleepy", "pic": "😴", "vi": "buồn ngủ", "g": "d17-sleepy"}, {"say": "warm", "pic": "🧣", "vi": "ấm áp", "g": "d17-warm"}, {"say": "wet", "pic": "🌧️", "vi": "ướt", "g": "d17-wet"}, {"say": "morning", "pic": "🌅", "vi": "sáng", "g": "d22-morning"}, {"say": "afternoon", "pic": "🌤️", "vi": "chiều", "g": "d22-afternoon"}, {"say": "evening", "pic": "🌆", "vi": "tối", "g": "d22-evening"}, {"say": "night", "pic": "🌙", "vi": "đêm", "g": "d22-night"}, {"say": "pencil", "pic": "✏️", "vi": "bút chì", "g": "d23-pencil"}, {"say": "crayon", "pic": "🖍️", "vi": "bút sáp màu", "g": "d23-crayon"}, {"say": "backpack", "pic": "🎒", "vi": "ba lô", "g": "d23-backpack"}, {"say": "notebook", "pic": "📓", "vi": "quyển vở", "g": "d23-notebook"}, {"say": "happy", "pic": "😄", "vi": "vui", "g": "d27-happy"}, {"say": "scared", "pic": "😨", "vi": "sợ", "g": "d27-scared"}, {"say": "tired", "pic": "🥱", "vi": "mệt", "g": "d27-tired"}, {"say": "excited", "pic": "🤩", "vi": "háo hức", "g": "d27-excited"}, {"say": "surprised", "pic": "😲", "vi": "ngạc nhiên", "g": "d27-surprised"}, {"say": "shoes", "pic": "👟", "vi": "giày", "g": "d28-shoes"}, {"say": "jacket", "pic": "🧥", "vi": "áo khoác", "g": "d28-jacket"}, {"say": "umbrella", "pic": "☂️", "vi": "cái ô", "g": "d28-umbrella"}, {"say": "toothbrush", "pic": "🪥", "vi": "bàn chải đánh răng", "g": "d28-toothbrush"}, {"say": "books", "pic": "📚", "vi": "sách", "g": "d28-books"}, {"say": "socks", "pic": "🧦", "vi": "tất", "g": "d29-socks"}, {"say": "dress", "pic": "👗", "vi": "váy", "g": "d29-dress"}, {"say": "gloves", "pic": "🧤", "vi": "găng tay", "g": "d29-gloves"}, {"say": "cap", "pic": "🧢", "vi": "mũ lưỡi trai", "g": "d29-cap"}, {"say": "raincoat", "pic": "🧥", "vi": "áo mưa", "g": "d29-raincoat"}, {"say": "card", "pic": "💌", "vi": "tấm thiệp", "g": "d30-card"}, {"say": "cupcake", "pic": "🧁", "vi": "bánh nướng nhỏ", "g": "d30-cupcake"}, {"say": "flower", "pic": "🌷", "vi": "bông hoa", "g": "d30-flower"}, {"say": "present", "pic": "🎁", "vi": "món quà", "g": "d30-present"}, {"say": "birthday", "pic": "🎂", "vi": "sinh nhật", "g": "d30-birthday"}, {"say": "dog", "pic": "🐶", "vi": "con chó", "g": "d33-dog"}, {"say": "hamster", "pic": "🐹", "vi": "con chuột hamster", "g": "d33-hamster"}, {"say": "parrot", "pic": "🦜", "vi": "con vẹt", "g": "d33-parrot"}, {"say": "turtle", "pic": "🐢", "vi": "con rùa", "g": "d33-turtle"}, {"say": "goldfish", "pic": "🐟", "vi": "con cá vàng", "g": "d33-goldfish"}, {"say": "taxi", "pic": "🚕", "vi": "taxi", "g": "d36-taxi"}, {"say": "bus", "pic": "🚌", "vi": "xe buýt", "g": "d36-bus"}, {"say": "car", "pic": "🚗", "vi": "ô tô", "g": "d36-car"}, {"say": "motorbike", "pic": "🛵", "vi": "xe máy", "g": "d36-motorbike"}, {"say": "foot", "pic": "🚶", "vi": "đi bộ", "g": "d36-foot"}, {"say": "sunny", "pic": "☀️", "vi": "nắng", "g": "d38-sunny"}, {"say": "rainy", "pic": "🌧️", "vi": "mưa", "g": "d38-rainy"}, {"say": "cloudy", "pic": "☁️", "vi": "nhiều mây", "g": "d38-cloudy"}, {"say": "windy", "pic": "💨", "vi": "có gió", "g": "d38-windy"}, {"say": "snowy", "pic": "❄️", "vi": "có tuyết", "g": "d38-snowy"}, {"say": "school", "pic": "🏫", "vi": "đi học", "g": "d39-school"}, {"say": "bed", "pic": "🛏️", "vi": "đi ngủ", "g": "d39-bed"}, {"say": "ruler", "pic": "📏", "vi": "cái thước kẻ", "g": "d41-ruler"}, {"say": "paintbrush", "pic": "🖌️", "vi": "cây cọ vẽ", "g": "d41-paintbrush"}, {"say": "globe", "pic": "🌍", "vi": "quả địa cầu", "g": "d41-globe"}, {"say": "clock", "pic": "🕐", "vi": "cái đồng hồ", "g": "d41-clock"}, {"say": "apple", "pic": "🍎", "vi": "quả táo", "g": "d41-apple"}, {"say": "crayons", "pic": "🖍️", "vi": "bút sáp màu", "g": "d42-crayons"}, {"say": "scissors", "pic": "✂️", "vi": "cái kéo", "g": "d42-scissors"}, {"say": "phone", "pic": "📱", "vi": "điện thoại", "g": "d42-phone"}, {"say": "paints", "pic": "🎨", "vi": "màu vẽ", "g": "d42-paints"}, {"say": "ball", "pic": "⚽", "vi": "quả bóng", "g": "d42-ball"}, {"say": "kindergarten", "pic": "🧸", "vi": "mẫu giáo", "g": "d43-kindergarten"}, {"say": "Mochi", "pic": "🐹", "vi": "Mochi", "g": "d44-Mochi"}, {"say": "Lan", "pic": "👧", "vi": "Lan", "g": "d44-Lan"}, {"say": "Nam", "pic": "👦", "vi": "Nam", "g": "d44-Nam"}, {"say": "Ben", "pic": "🧒", "vi": "Ben", "g": "d44-Ben"}, {"say": "Teddy", "pic": "🐻", "vi": "Teddy", "g": "d44-Teddy"}, {"say": "toys", "pic": "🧸", "vi": "đồ chơi", "g": "d45-toys"}, {"say": "blocks", "pic": "🧱", "vi": "đồ xếp hình", "g": "d45-blocks"}, {"say": "puzzle", "pic": "🧩", "vi": "tranh ghép", "g": "d45-puzzle"}, {"say": "seven", "pic": "🕖", "vi": "bảy", "g": "d48-seven"}, {"say": "nine", "pic": "🕘", "vi": "chín", "g": "d48-nine"}, {"say": "twelve", "pic": "🕛", "vi": "mười hai", "g": "d48-twelve"}, {"say": "three", "pic": "🕒", "vi": "ba", "g": "d48-three"}, {"say": "eight", "pic": "🕗", "vi": "tám", "g": "d48-eight"}, {"say": "boots", "pic": "🥾", "vi": "ủng", "g": "d50-boots"}, {"say": "sunglasses", "pic": "🕶️", "vi": "kính râm", "g": "d50-sunglasses"}, {"say": "Vietnam", "pic": "🇻🇳", "vi": "Việt Nam", "g": "d51-Vietnam"}, {"say": "Japan", "pic": "🇯🇵", "vi": "Nhật Bản", "g": "d51-Japan"}, {"say": "Korea", "pic": "🇰🇷", "vi": "Hàn Quốc", "g": "d51-Korea"}, {"say": "Australia", "pic": "🇦🇺", "vi": "Úc", "g": "d51-Australia"}, {"say": "France", "pic": "🇫🇷", "vi": "Pháp", "g": "d51-France"}, {"say": "painting", "pic": "🎨", "vi": "vẽ tranh", "g": "d52-painting"}, {"say": "singing", "pic": "🎤", "vi": "hát", "g": "d52-singing"}, {"say": "grandma", "pic": "👵", "vi": "bà", "g": "d54-grandma"}, {"say": "grandpa", "pic": "👴", "vi": "ông", "g": "d54-grandpa"}, {"say": "sister", "pic": "👧", "vi": "chị/em gái", "g": "d54-sister"}, {"say": "brother", "pic": "👦", "vi": "anh/em trai", "g": "d54-brother"}, {"say": "aunt", "pic": "👩", "vi": "cô/dì", "g": "d54-aunt"}, {"say": "neighbour", "pic": "🏡", "vi": "hàng xóm", "g": "d58-neighbour"}, {"say": "mom", "pic": "👩", "vi": "mẹ", "g": "d59-mom"}, {"say": "bike", "pic": "🚲", "vi": "xe đạp", "g": "d59-bike"}, {"say": "cat", "pic": "🐈", "vi": "con mèo", "g": "d59-cat"}, {"say": "hat", "pic": "🎩", "vi": "cái mũ", "g": "d59-hat"}, {"say": "book", "pic": "📕", "vi": "quyển sách", "g": "d59-book"}].filter(x=>!G_WORDS.some(y=>y.say.toLowerCase()===x.say.toLowerCase())));
+G_SENTS.push(...[{"say": "Mochi sees a frog.", "pic": "🐸", "vi": "Mochi nhìn thấy một con ếch", "g": "d16"}, {"say": "I feel hot.", "pic": "🥵", "vi": "Tớ thấy nóng", "g": "d17"}, {"say": "Look at the big truck!", "pic": "🚚", "vi": "Nhìn chiếc xe tải to kìa!", "g": "d18"}, {"say": "We must wash our hands.", "pic": "🧼", "vi": "Chúng ta phải rửa tay", "g": "d19"}, {"say": "I see two cats.", "pic": "🐱🐱", "vi": "Tớ thấy hai con mèo", "g": "d20"}, {"say": "Clap your hands, please.", "pic": "👏", "vi": "Xin hãy vỗ tay", "g": "d21"}, {"say": "Good morning!", "pic": "🌅", "vi": "Chào buổi sáng!", "g": "d22"}, {"say": "It's my pencil.", "pic": "✏️", "vi": "Đây là bút chì của tớ.", "g": "d23"}, {"say": "Let me fold the clothes!", "pic": "👕", "vi": "Để tớ gấp quần áo!", "g": "d24"}, {"say": "I have two eyes.", "pic": "👀", "vi": "Tớ có hai con mắt", "g": "d25"}, {"say": "It has a long neck.", "pic": "🦒", "vi": "Nó có một cái cổ dài", "g": "d26"}, {"say": "I'm happy.", "pic": "😄", "vi": "Tớ vui", "g": "d27"}, {"say": "I get my shoes.", "pic": "👟", "vi": "Tớ lấy giày của tớ.", "g": "d28"}, {"say": "I put on my socks.", "pic": "🧦", "vi": "Tớ đi tất vào.", "g": "d29"}, {"say": "A card for you.", "pic": "💌", "vi": "Tặng bạn một tấm thiệp", "g": "d30"}, {"say": "The turtle is slow.", "pic": "🐢", "vi": "Con rùa thì chậm.", "g": "d31"}, {"say": "I have a yellow duck.", "pic": "🐥", "vi": "Tớ có một con vịt màu vàng", "g": "d32"}, {"say": "Do you have a dog?", "pic": "🐶", "vi": "Bạn có con chó không?", "g": "d33"}, {"say": "Can I have the red cup?", "pic": "🥤", "vi": "Cho tớ cái cốc đỏ được không?", "g": "d34"}, {"say": "The banana is yellow.", "pic": "🍌", "vi": "Quả chuối màu vàng.", "g": "d35"}, {"say": "I go to school by taxi.", "pic": "🚕", "vi": "Tớ đến trường bằng taxi", "g": "d36"}, {"say": "Mochi is in the cup.", "pic": "☕", "vi": "Mochi ở trong cái cốc", "g": "d37"}, {"say": "It's sunny today.", "pic": "☀️", "vi": "Hôm nay trời nắng", "g": "d38"}, {"say": "It's time for a snack!", "pic": "🍪", "vi": "Đến giờ ăn nhẹ rồi!", "g": "d39"}, {"say": "Tomorrow, I will visit Grandma.", "pic": "👵", "vi": "Ngày mai tớ sẽ thăm bà", "g": "d40"}, {"say": "It's a ruler.", "pic": "📏", "vi": "Đó là một cái thước kẻ", "g": "d41"}, {"say": "Can I use your crayons, please?", "pic": "🖍️", "vi": "Cho tớ dùng bút sáp màu của bạn được không?", "g": "d42"}, {"say": "I'm in kindergarten.", "pic": "🧸", "vi": "Tớ học mẫu giáo", "g": "d43"}, {"say": "Hello! I'm Mochi.", "pic": "🐹", "vi": "Xin chào! Tớ là Mochi", "g": "d44"}, {"say": "Put your toys away.", "pic": "🧸", "vi": "Cất đồ chơi của con đi.", "g": "d45"}, {"say": "I see number one.", "pic": "1️⃣", "vi": "Tớ thấy số một", "g": "d46"}, {"say": "I see six fish.", "pic": "6️⃣🐟", "vi": "Tớ thấy sáu con cá", "g": "d47"}, {"say": "It's seven o'clock.", "pic": "🕖", "vi": "Bây giờ là bảy giờ.", "g": "d48"}, {"say": "I have PE on Monday.", "pic": "🤸", "vi": "Tớ học thể dục vào thứ Hai", "g": "d49"}, {"say": "Mochi is wearing a scarf.", "pic": "🧣", "vi": "Mochi đang quàng khăn.", "g": "d50"}, {"say": "I'm from Vietnam.", "pic": "🇻🇳", "vi": "Tớ đến từ Việt Nam", "g": "d51"}, {"say": "She's painting.", "pic": "🎨", "vi": "Cô ấy đang vẽ tranh", "g": "d52"}, {"say": "I'm three years old.", "pic": "3️⃣", "vi": "Tớ ba tuổi.", "g": "d53"}, {"say": "She is my grandma.", "pic": "👵", "vi": "Bà ấy là bà của tớ.", "g": "d54"}, {"say": "I'm a doctor.", "pic": "🧑‍⚕️", "vi": "Tớ là bác sĩ", "g": "d55"}, {"say": "My mom is a nurse.", "pic": "👩‍⚕️", "vi": "Mẹ tớ là y tá.", "g": "d56"}, {"say": "My dad is strong.", "pic": "💪", "vi": "Bố tớ thật khỏe.", "g": "d57"}, {"say": "This is my best friend.", "pic": "👫", "vi": "Đây là bạn thân của tớ.", "g": "d58"}, {"say": "Is this your mom?", "pic": "👩", "vi": "Đây có phải mẹ của bạn không?", "g": "d59"}, {"say": "I build blocks with my brother.", "pic": "🧱", "vi": "Tớ xếp hình với anh/em trai", "g": "d60"}]);
 let game = null, gameMode = store.get("gameMode") || "mix";
 
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
@@ -816,7 +1053,7 @@ function buildQuestions(){
     if(!cand.length) cand = pool.filter(x=>x.g!==lastG);
     const target = cand[Math.floor(Math.random()*cand.length)];
     const used = new Set([target.g]), opts = [target];
-    for(const x of shuffle(pool)){ if(opts.length>=4) break; if(!used.has(x.g)){ used.add(x.g); opts.push(x); } }
+    for(const x of shuffle(pool)){ if(opts.length>=4) break; if(!used.has(x.g) && !opts.some(o=>o.pic===x.pic)){ used.add(x.g); opts.push(x); } }
     qs.push({target, opts: shuffle(opts), tries:0, done:false});
     lastG = target.g;
   }
